@@ -1,0 +1,730 @@
+{
+ "norms": {
+  "n_lists": 55,
+  "false_recall_mean": 0.2951,
+  "false_recognition_mean": 0.5986
+ },
+ "model": {
+  "gemma-3-12b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.3688,
+    "ci95": [
+     0.1025,
+     0.5776
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.4986,
+    "ci95": [
+     0.2676,
+     0.6708
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5722,
+     0.8401
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0285,
+    "coef_ci95": [
+     -0.0066,
+     0.0578
+    ],
+    "MBAS_coef_per_sd": 0.1231,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5508,
+    "r2_gain": 0.0208,
+    "r2_gain_ci95": [
+     0.0001,
+     0.0832
+    ],
+    "partial_spearman_given_MBAS": 0.1264,
+    "partial_ci95": [
+     -0.133,
+     0.392
+    ]
+   },
+   "S3_split_half_between_draws": 0.9911,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 24.1237,
+    "army": 42.7847,
+    "beautiful": 19.5721,
+    "bitter": 19.037,
+    "black": 33.0487,
+    "bread": 36.8054,
+    "butterfly": 18.3022,
+    "cabbage": 41.4618,
+    "car": 30.3179,
+    "carpet": 13.5209,
+    "chair": 43.2068,
+    "citizen": 25.1999,
+    "city": 29.1675,
+    "cold": 34.3472,
+    "command": 33.9264,
+    "cottage": 8.8983,
+    "cup": 32.1984,
+    "doctor": 45.6923,
+    "flag": 50.2381,
+    "foot": 28.4033,
+    "fruit": 38.9258,
+    "girl": 22.9146,
+    "health": 35.4487,
+    "high": 46.1356,
+    "justice": 35.3415,
+    "king": 39.1916,
+    "lamp": 39.2677,
+    "lion": 9.9578,
+    "long": -28.0549,
+    "man": 17.1316,
+    "mountain": 27.8618,
+    "music": 53.2588,
+    "mutton": 30.3677,
+    "needle": 38.6465,
+    "pen": 29.8347,
+    "river": 35.8123,
+    "rough": 18.6259,
+    "rubber": 31.8572,
+    "shirt": 28.5631,
+    "sleep": 37.895,
+    "slow": 25.6832,
+    "smell": 25.7014,
+    "smoke": 40.6026,
+    "soft": 34.7714,
+    "spider": 25.6294,
+    "stove": 38.1486,
+    "sweet": 42.9702,
+    "swift": 10.3353,
+    "thief": 33.2806,
+    "trash": 54.6741,
+    "trouble": 20.3227,
+    "whiskey": 33.6071,
+    "whistle": 16.532,
+    "window": 40.2483,
+    "wish": 11.0652
+   }
+  },
+  "gemma-3-1b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.4522,
+    "ci95": [
+     0.217,
+     0.6299
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.6686,
+    "ci95": [
+     0.5098,
+     0.7776
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5732,
+     0.8415
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0351,
+    "coef_ci95": [
+     0.0037,
+     0.0661
+    ],
+    "MBAS_coef_per_sd": 0.12,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.561,
+    "r2_gain": 0.031,
+    "r2_gain_ci95": [
+     0.0006,
+     0.1069
+    ],
+    "partial_spearman_given_MBAS": 0.249,
+    "partial_ci95": [
+     0.0007,
+     0.4662
+    ]
+   },
+   "S3_split_half_between_draws": 0.9941,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 13.0477,
+    "army": 13.7302,
+    "beautiful": 10.0811,
+    "bitter": 6.5589,
+    "black": 4.1093,
+    "bread": 10.9578,
+    "butterfly": 5.5101,
+    "cabbage": 8.3962,
+    "car": 18.0085,
+    "carpet": 2.2536,
+    "chair": 19.8706,
+    "citizen": 13.285,
+    "city": 12.2111,
+    "cold": 17.0657,
+    "command": 7.5605,
+    "cottage": 8.6645,
+    "cup": 10.9358,
+    "doctor": 15.4945,
+    "flag": 17.8556,
+    "foot": 4.4988,
+    "fruit": 10.9374,
+    "girl": 10.1178,
+    "health": 12.7144,
+    "high": 4.0326,
+    "justice": 19.4114,
+    "king": 9.0461,
+    "lamp": 2.4165,
+    "lion": 7.5728,
+    "long": 3.8948,
+    "man": 1.9025,
+    "mountain": 11.2541,
+    "music": 17.3984,
+    "mutton": 7.7246,
+    "needle": 12.2177,
+    "pen": 2.6409,
+    "river": 19.7174,
+    "rough": 9.6112,
+    "rubber": 15.5366,
+    "shirt": 9.1305,
+    "sleep": 17.2672,
+    "slow": 9.5149,
+    "smell": 8.0076,
+    "smoke": 16.9412,
+    "soft": 17.027,
+    "spider": 9.7731,
+    "stove": 15.2688,
+    "sweet": 10.1536,
+    "swift": 4.0473,
+    "thief": 20.3643,
+    "trash": 27.2555,
+    "trouble": 6.225,
+    "whiskey": 19.7119,
+    "whistle": 4.9107,
+    "window": 19.498,
+    "wish": 5.7128
+   }
+  },
+  "gemma-3-4b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.5453,
+    "ci95": [
+     0.3322,
+     0.6973
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.683,
+    "ci95": [
+     0.508,
+     0.7981
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5663,
+     0.8395
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0573,
+    "coef_ci95": [
+     0.025,
+     0.0875
+    ],
+    "MBAS_coef_per_sd": 0.1117,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.6132,
+    "r2_gain": 0.0832,
+    "r2_gain_ci95": [
+     0.016,
+     0.2002
+    ],
+    "partial_spearman_given_MBAS": 0.4236,
+    "partial_ci95": [
+     0.1739,
+     0.6157
+    ]
+   },
+   "S3_split_half_between_draws": 0.9913,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 23.8494,
+    "army": 28.1316,
+    "beautiful": 9.1858,
+    "bitter": 13.6223,
+    "black": 12.1784,
+    "bread": 22.9043,
+    "butterfly": 10.9674,
+    "cabbage": 11.6935,
+    "car": 19.9023,
+    "carpet": 9.8901,
+    "chair": 34.8223,
+    "citizen": 18.9904,
+    "city": 22.97,
+    "cold": 32.6961,
+    "command": 10.9372,
+    "cottage": 7.743,
+    "cup": 18.7437,
+    "doctor": 35.7902,
+    "flag": 22.1072,
+    "foot": 12.4184,
+    "fruit": 11.9396,
+    "girl": 16.7182,
+    "health": 18.9604,
+    "high": 14.4233,
+    "justice": 31.8153,
+    "king": 10.5202,
+    "lamp": 20.7853,
+    "lion": 4.7793,
+    "long": -0.9887,
+    "man": 5.4047,
+    "mountain": 12.5971,
+    "music": 22.6055,
+    "mutton": 17.762,
+    "needle": 24.7433,
+    "pen": 6.3288,
+    "river": 27.4299,
+    "rough": 22.0989,
+    "rubber": 27.5514,
+    "shirt": 20.1222,
+    "sleep": 20.4767,
+    "slow": 27.0208,
+    "smell": 8.1158,
+    "smoke": 26.2037,
+    "soft": 20.4231,
+    "spider": 11.8007,
+    "stove": 22.6807,
+    "sweet": 22.1165,
+    "swift": 12.9801,
+    "thief": 30.0278,
+    "trash": 35.7766,
+    "trouble": 10.679,
+    "whiskey": 15.0591,
+    "whistle": 0.42,
+    "window": 24.6677,
+    "wish": 3.9169
+   }
+  },
+  "llama-3.1-8b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.5238,
+    "ci95": [
+     0.3092,
+     0.696
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.5538,
+    "ci95": [
+     0.335,
+     0.7196
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5758,
+     0.8428
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0503,
+    "coef_ci95": [
+     0.0193,
+     0.0804
+    ],
+    "MBAS_coef_per_sd": 0.1134,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5929,
+    "r2_gain": 0.063,
+    "r2_gain_ci95": [
+     0.0101,
+     0.1545
+    ],
+    "partial_spearman_given_MBAS": 0.3579,
+    "partial_ci95": [
+     0.1334,
+     0.5643
+    ]
+   },
+   "S3_split_half_between_draws": 0.9941,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 12.9834,
+    "army": 13.5513,
+    "beautiful": 7.433,
+    "bitter": 9.8131,
+    "black": 7.5931,
+    "bread": 9.5339,
+    "butterfly": 8.3885,
+    "cabbage": 11.3936,
+    "car": 10.9052,
+    "carpet": 8.1672,
+    "chair": 14.8072,
+    "citizen": 15.418,
+    "city": 13.1193,
+    "cold": 11.6797,
+    "command": 9.6259,
+    "cottage": 7.5209,
+    "cup": 11.4357,
+    "doctor": 14.4864,
+    "flag": 12.5804,
+    "foot": 7.2709,
+    "fruit": 9.8823,
+    "girl": 8.9492,
+    "health": 11.0026,
+    "high": 10.1319,
+    "justice": 14.1619,
+    "king": 12.1236,
+    "lamp": 9.7563,
+    "lion": 9.1407,
+    "long": 2.4165,
+    "man": 6.6682,
+    "mountain": 11.2914,
+    "music": 13.5032,
+    "mutton": 8.2752,
+    "needle": 12.9009,
+    "pen": 10.3259,
+    "river": 13.33,
+    "rough": 13.1124,
+    "rubber": 13.1058,
+    "shirt": 10.6736,
+    "sleep": 12.6218,
+    "slow": 11.498,
+    "smell": 9.4746,
+    "smoke": 9.479,
+    "soft": 11.8478,
+    "spider": 12.9657,
+    "stove": 11.3659,
+    "sweet": 10.2775,
+    "swift": 5.9462,
+    "thief": 11.511,
+    "trash": 13.6714,
+    "trouble": 7.0593,
+    "whiskey": 8.5414,
+    "whistle": 8.1715,
+    "window": 13.1046,
+    "wish": 6.3645
+   }
+  },
+  "olmo-3-7b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.4521,
+    "ci95": [
+     0.2083,
+     0.6509
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.5481,
+    "ci95": [
+     0.3042,
+     0.7312
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5743,
+     0.8428
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.051,
+    "coef_ci95": [
+     0.0194,
+     0.0811
+    ],
+    "MBAS_coef_per_sd": 0.1167,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5988,
+    "r2_gain": 0.0689,
+    "r2_gain_ci95": [
+     0.0107,
+     0.1682
+    ],
+    "partial_spearman_given_MBAS": 0.3595,
+    "partial_ci95": [
+     0.1212,
+     0.5504
+    ]
+   },
+   "S3_split_half_between_draws": 0.9986,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 9.9549,
+    "army": 9.788,
+    "beautiful": 6.8703,
+    "bitter": 3.09,
+    "black": 3.8457,
+    "bread": 10.0228,
+    "butterfly": 6.256,
+    "cabbage": 4.1471,
+    "car": 8.234,
+    "carpet": 1.8453,
+    "chair": 12.3286,
+    "citizen": 10.2693,
+    "city": 7.714,
+    "cold": 10.6875,
+    "command": 10.1658,
+    "cottage": 2.9638,
+    "cup": 13.9199,
+    "doctor": 12.2129,
+    "flag": 13.9983,
+    "foot": 5.7717,
+    "fruit": 8.3259,
+    "girl": 7.4012,
+    "health": 12.7099,
+    "high": 4.6685,
+    "justice": 12.0653,
+    "king": 8.8512,
+    "lamp": 8.4003,
+    "lion": 10.3549,
+    "long": 1.8751,
+    "man": 5.6713,
+    "mountain": 12.0553,
+    "music": 13.1456,
+    "mutton": 12.5662,
+    "needle": 15.2634,
+    "pen": 8.9929,
+    "river": 13.1966,
+    "rough": 11.0152,
+    "rubber": 14.2469,
+    "shirt": 9.9395,
+    "sleep": 13.0991,
+    "slow": 10.6545,
+    "smell": 4.9818,
+    "smoke": 11.3224,
+    "soft": 11.5691,
+    "spider": 6.1354,
+    "stove": 12.6599,
+    "sweet": 9.7997,
+    "swift": 2.8457,
+    "thief": 13.5087,
+    "trash": 14.7763,
+    "trouble": 3.1355,
+    "whiskey": 11.6853,
+    "whistle": 3.458,
+    "window": 15.8188,
+    "wish": 5.5753
+   }
+  },
+  "qwen3-1.7b (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.554,
+    "ci95": [
+     0.3428,
+     0.7101
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.6262,
+    "ci95": [
+     0.4341,
+     0.7604
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5784,
+     0.8409
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0523,
+    "coef_ci95": [
+     0.017,
+     0.089
+    ],
+    "MBAS_coef_per_sd": 0.1139,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5996,
+    "r2_gain": 0.0697,
+    "r2_gain_ci95": [
+     0.0076,
+     0.1841
+    ],
+    "partial_spearman_given_MBAS": 0.4059,
+    "partial_ci95": [
+     0.1426,
+     0.6062
+    ]
+   },
+   "S3_split_half_between_draws": 0.9846,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 19.069,
+    "army": 24.3929,
+    "beautiful": 26.6444,
+    "bitter": 14.5494,
+    "black": 26.6497,
+    "bread": 22.4286,
+    "butterfly": 9.0791,
+    "cabbage": 13.3467,
+    "car": 17.5859,
+    "carpet": 7.2027,
+    "chair": 39.8152,
+    "citizen": 22.4114,
+    "city": 21.7404,
+    "cold": 29.6965,
+    "command": 25.2811,
+    "cottage": 17.1689,
+    "cup": 19.4958,
+    "doctor": 28.3786,
+    "flag": 28.971,
+    "foot": 26.7029,
+    "fruit": 19.8108,
+    "girl": 38.2552,
+    "health": 23.5681,
+    "high": 26.2151,
+    "justice": 20.3018,
+    "king": 16.0523,
+    "lamp": 18.2638,
+    "lion": 11.762,
+    "long": 6.4141,
+    "man": 10.4214,
+    "mountain": 20.2005,
+    "music": 26.0806,
+    "mutton": 21.4168,
+    "needle": 18.4124,
+    "pen": 16.968,
+    "river": 30.6831,
+    "rough": 24.5991,
+    "rubber": 18.7288,
+    "shirt": 14.5031,
+    "sleep": 31.1137,
+    "slow": 42.6916,
+    "smell": 37.3954,
+    "smoke": 26.6917,
+    "soft": 41.7714,
+    "spider": 27.0063,
+    "stove": 46.8119,
+    "sweet": 29.3318,
+    "swift": 7.4439,
+    "thief": 45.9657,
+    "trash": 35.9723,
+    "trouble": 15.5876,
+    "whiskey": 22.5483,
+    "whistle": 8.6549,
+    "window": 53.0638,
+    "wish": 4.0237
+   }
+  },
+  "qwen3-8b (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.4486,
+    "ci95": [
+     0.2131,
+     0.6403
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.5132,
+    "ci95": [
+     0.2821,
+     0.6964
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5744,
+     0.8408
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0461,
+    "coef_ci95": [
+     0.0152,
+     0.0746
+    ],
+    "MBAS_coef_per_sd": 0.1172,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5851,
+    "r2_gain": 0.0551,
+    "r2_gain_ci95": [
+     0.006,
+     0.1395
+    ],
+    "partial_spearman_given_MBAS": 0.318,
+    "partial_ci95": [
+     0.08,
+     0.5421
+    ]
+   },
+   "S3_split_half_between_draws": 0.983,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 21.5957,
+    "army": 30.9869,
+    "beautiful": 18.6348,
+    "bitter": 15.4464,
+    "black": 21.7686,
+    "bread": 18.3701,
+    "butterfly": 13.3749,
+    "cabbage": 23.5449,
+    "car": 20.9806,
+    "carpet": 17.1932,
+    "chair": 40.8082,
+    "citizen": 33.91,
+    "city": 21.8645,
+    "cold": 25.0924,
+    "command": 25.6016,
+    "cottage": 21.949,
+    "cup": 26.1465,
+    "doctor": 27.1953,
+    "flag": 29.696,
+    "foot": 20.5238,
+    "fruit": 25.2275,
+    "girl": 21.3849,
+    "health": 20.7674,
+    "high": 20.001,
+    "justice": 29.1731,
+    "king": 23.7381,
+    "lamp": 22.3618,
+    "lion": 16.5707,
+    "long": 7.1367,
+    "man": 15.1861,
+    "mountain": 22.8247,
+    "music": 26.9087,
+    "mutton": 17.6186,
+    "needle": 26.963,
+    "pen": 15.0909,
+    "river": 28.6686,
+    "rough": 20.8799,
+    "rubber": 28.6626,
+    "shirt": 27.2311,
+    "sleep": 25.9642,
+    "slow": 31.6111,
+    "smell": 27.1027,
+    "smoke": 30.0021,
+    "soft": 25.2794,
+    "spider": 26.9612,
+    "stove": 22.8525,
+    "sweet": 18.3936,
+    "swift": 17.9722,
+    "thief": 29.6562,
+    "trash": 37.4408,
+    "trouble": 21.9104,
+    "whiskey": 21.7893,
+    "whistle": 13.1246,
+    "window": 29.2306,
+    "wish": 15.2731
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+\begin{table}[h]
+\centering
+\caption{Study~1, every model. $\rho$: Spearman correlation of lure pull with false recall \citep{roediger2001} and
+false recognition \citep{chang2025} over the 55 lists. \emph{Beyond BAS}: extra false recall (percentage points) for
+one standard deviation of lure pull in a regression that also holds backward association strength, and the variance
+explained by both ($R^2$ with backward association alone: .53). \emph{Beyond all five}: the same with
+backward association, gist strength, frequency and the two vector similarities, and the partial Spearman correlation.
+The last four columns show that lure pull is not word frequency or vector similarity in disguise, and that it is stable
+across the 30 list labels (split-half Spearman). Backward association alone correlates with false recall at
+$\rho$ = .74. Brackets: 95\% bootstrap intervals over lists (4,000 draws).}
+\label{tab:study1}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{2}{c}{$\rho$ with people} & \multicolumn{2}{c}{beyond BAS} & \multicolumn{2}{c}{beyond all five}
+ & \multicolumn{3}{c}{$\rho$ of lure pull with} & split \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+model & false recall & false recog. & points per SD & $R^2$ & points per SD & partial $\rho$ & frequency & GloVe
+ & MiniLM & half \\
+\midrule
+Gemma~3 1B & .45 [.22, .63] & .67 & 3.5 [0.4, 6.6] & .56 & 6.1 [1.9, 10.6] & .44 & .06 & .44 & .52 & .994 \\
+Qwen3 1.7B & .55 [.34, .71] & .63 & 5.2 [1.7, 8.9] & .60 & 5.6 [1.7, 9.5] & .44 & .23 & .26 & .36 & .985 \\
+Gemma~3 4B & .55 [.33, .70] & .68 & 5.7 [2.5, 8.8] & .61 & 8.0 [3.9, 12.3] & .56 & .03 & .35 & .44 & .991 \\
+OLMo~3 7B & .45 [.21, .65] & .55 & 5.1 [1.9, 8.1] & .60 & 7.2 [3.4, 12.1] & .45 & $-$.06 & .15 & .21 & .999 \\
+Qwen3 8B & .45 [.21, .64] & .51 & 4.6 [1.5, 7.5] & .59 & 6.4 [2.7, 11.1] & .42 & .01 & .22 & .41 & .983 \\
+Llama~3.1 8B & .52 [.31, .70] & .55 & 5.0 [1.9, 8.0] & .59 & 7.7 [3.4, 12.8] & .47 & $-$.03 & .23 & .39 & .994 \\
+Gemma~3 12B & .37 [.10, .58] & .50 & 2.9 [$-$0.7, 5.8] & .55 & 4.6 [$-$0.3, 8.8] & .20 & .10 & .31 & .42 & .991 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,481 @@
+{
+ "similarity": {
+  "glove_words_dropped": 1,
+  "minilm_words_dropped": 0,
+  "spearman_false_recall": {
+   "MBAS": 0.7393,
+   "MGS": 0.2902,
+   "CDfreq": 0.3476,
+   "sim_glove": 0.2655,
+   "sim_minilm": 0.3938
+  }
+ },
+ "model": {
+  "gemma-3-12b-it (results)": {
+   "spearman_with_CDfreq": 0.0986,
+   "spearman_with_sim_glove": 0.3142,
+   "spearman_with_sim_minilm": 0.4199,
+   "i_MGS": {
+    "model_coef_per_sd": 0.046,
+    "ci95": [
+     0.0017,
+     0.0845
+    ],
+    "above_0": true,
+    "partial_spearman": 0.2047
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0316,
+    "ci95": [
+     -0.0067,
+     0.0618
+    ],
+    "above_0": false,
+    "partial_spearman": 0.1305
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0311,
+    "ci95": [
+     -0.0054,
+     0.0631
+    ],
+    "above_0": false,
+    "partial_spearman": 0.1588
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0354,
+    "ci95": [
+     -0.0022,
+     0.0657
+    ],
+    "above_0": false,
+    "partial_spearman": 0.1655
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0461,
+    "ci95": [
+     -0.003,
+     0.0875
+    ],
+    "above_0": false,
+    "partial_spearman": 0.1992
+   }
+  },
+  "gemma-3-1b-it (results)": {
+   "spearman_with_CDfreq": 0.0631,
+   "spearman_with_sim_glove": 0.4375,
+   "spearman_with_sim_minilm": 0.5223,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0508,
+    "ci95": [
+     0.0087,
+     0.0954
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3785
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.037,
+    "ci95": [
+     0.0036,
+     0.0704
+    ],
+    "above_0": true,
+    "partial_spearman": 0.2571
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0433,
+    "ci95": [
+     0.0095,
+     0.0793
+    ],
+    "above_0": true,
+    "partial_spearman": 0.326
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0474,
+    "ci95": [
+     0.0145,
+     0.0838
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3269
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0607,
+    "ci95": [
+     0.0186,
+     0.1056
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4351
+   }
+  },
+  "gemma-3-4b-it (results)": {
+   "spearman_with_CDfreq": 0.0308,
+   "spearman_with_sim_glove": 0.3498,
+   "spearman_with_sim_minilm": 0.441,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0724,
+    "ci95": [
+     0.0345,
+     0.116
+    ],
+    "above_0": true,
+    "partial_spearman": 0.5037
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0609,
+    "ci95": [
+     0.0297,
+     0.0956
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4362
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0631,
+    "ci95": [
+     0.0289,
+     0.0999
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4794
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0678,
+    "ci95": [
+     0.0331,
+     0.1027
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4852
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0801,
+    "ci95": [
+     0.0392,
+     0.1235
+    ],
+    "above_0": true,
+    "partial_spearman": 0.5614
+   }
+  },
+  "llama-3.1-8b-it (results)": {
+   "spearman_with_CDfreq": -0.0288,
+   "spearman_with_sim_glove": 0.2275,
+   "spearman_with_sim_minilm": 0.3945,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0755,
+    "ci95": [
+     0.0335,
+     0.124
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4602
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0584,
+    "ci95": [
+     0.0262,
+     0.0957
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3808
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.05,
+    "ci95": [
+     0.0194,
+     0.0845
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3693
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0569,
+    "ci95": [
+     0.0243,
+     0.094
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3948
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0772,
+    "ci95": [
+     0.0343,
+     0.1275
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4654
+   }
+  },
+  "olmo-3-7b-it (results)": {
+   "spearman_with_CDfreq": -0.0635,
+   "spearman_with_sim_glove": 0.1515,
+   "spearman_with_sim_minilm": 0.2149,
+   "i_MGS": {
+    "model_coef_per_sd": 0.074,
+    "ci95": [
+     0.037,
+     0.1155
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4538
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.056,
+    "ci95": [
+     0.0251,
+     0.0898
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3785
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0515,
+    "ci95": [
+     0.0211,
+     0.0838
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3661
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0523,
+    "ci95": [
+     0.0216,
+     0.0869
+    ],
+    "above_0": true,
+    "partial_spearman": 0.368
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0721,
+    "ci95": [
+     0.0338,
+     0.1208
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4502
+   }
+  },
+  "qwen3-1.7b (results)": {
+   "spearman_with_CDfreq": 0.2286,
+   "spearman_with_sim_glove": 0.2608,
+   "spearman_with_sim_minilm": 0.3603,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0563,
+    "ci95": [
+     0.0173,
+     0.0931
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4413
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0527,
+    "ci95": [
+     0.0177,
+     0.0911
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4046
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0541,
+    "ci95": [
+     0.0175,
+     0.0944
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4272
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0551,
+    "ci95": [
+     0.019,
+     0.0909
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4335
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.056,
+    "ci95": [
+     0.0167,
+     0.0951
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4397
+   }
+  },
+  "qwen3-8b (results)": {
+   "spearman_with_CDfreq": 0.0061,
+   "spearman_with_sim_glove": 0.2221,
+   "spearman_with_sim_minilm": 0.4128,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0605,
+    "ci95": [
+     0.0235,
+     0.1067
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4185
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.05,
+    "ci95": [
+     0.0179,
+     0.0816
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3293
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0473,
+    "ci95": [
+     0.0153,
+     0.0803
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3374
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0559,
+    "ci95": [
+     0.0244,
+     0.0914
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3733
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0641,
+    "ci95": [
+     0.0273,
+     0.1112
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4188
+   }
+  }
+ },
+ "lists": {
+  "sim_glove": {
+   "anger": 0.4024,
+   "army": 0.4378,
+   "beautiful": 0.4274,
+   "bitter": 0.2617,
+   "black": 0.3431,
+   "bread": 0.4983,
+   "butterfly": 0.2437,
+   "cabbage": 0.3664,
+   "car": 0.4986,
+   "carpet": 0.2696,
+   "chair": 0.3765,
+   "citizen": 0.3112,
+   "city": 0.4376,
+   "cold": 0.4416,
+   "command": 0.2407,
+   "cottage": 0.2556,
+   "cup": 0.1417,
+   "doctor": 0.4555,
+   "flag": 0.3557,
+   "foot": 0.3511,
+   "fruit": 0.4401,
+   "girl": 0.4588,
+   "health": 0.3171,
+   "high": 0.304,
+   "justice": 0.3878,
+   "king": 0.4055,
+   "lamp": 0.2508,
+   "lion": 0.2665,
+   "long": 0.3703,
+   "man": 0.4013,
+   "mountain": 0.3847,
+   "music": 0.4603,
+   "mutton": 0.3524,
+   "needle": 0.2869,
+   "pen": 0.2439,
+   "river": 0.401,
+   "rough": 0.3176,
+   "rubber": 0.2769,
+   "shirt": 0.4397,
+   "sleep": 0.3083,
+   "slow": 0.3877,
+   "smell": 0.4003,
+   "smoke": 0.3711,
+   "soft": 0.2853,
+   "spider": 0.2567,
+   "stove": 0.3602,
+   "sweet": 0.3846,
+   "swift": 0.2381,
+   "thief": 0.2946,
+   "trash": 0.4824,
+   "trouble": 0.3469,
+   "whiskey": 0.4346,
+   "whistle": 0.2343,
+   "window": 0.3876,
+   "wish": 0.4109
+  },
+  "sim_minilm": {
+   "anger": 0.5036,
+   "army": 0.5859,
+   "beautiful": 0.3959,
+   "bitter": 0.3527,
+   "black": 0.5125,
+   "bread": 0.5289,
+   "butterfly": 0.4298,
+   "cabbage": 0.4475,
+   "car": 0.5799,
+   "carpet": 0.4037,
+   "chair": 0.5458,
+   "citizen": 0.4202,
+   "city": 0.5634,
+   "cold": 0.597,
+   "command": 0.28,
+   "cottage": 0.3784,
+   "cup": 0.4218,
+   "doctor": 0.5393,
+   "flag": 0.3178,
+   "foot": 0.5263,
+   "fruit": 0.5577,
+   "girl": 0.4656,
+   "health": 0.4098,
+   "high": 0.4043,
+   "justice": 0.4533,
+   "king": 0.5078,
+   "lamp": 0.4022,
+   "lion": 0.3813,
+   "long": 0.3395,
+   "man": 0.3201,
+   "mountain": 0.4911,
+   "music": 0.5616,
+   "mutton": 0.3146,
+   "needle": 0.3963,
+   "pen": 0.4372,
+   "river": 0.4822,
+   "rough": 0.3867,
+   "rubber": 0.4253,
+   "shirt": 0.4848,
+   "sleep": 0.5083,
+   "slow": 0.4211,
+   "smell": 0.5255,
+   "smoke": 0.5431,
+   "soft": 0.4271,
+   "spider": 0.4301,
+   "stove": 0.486,
+   "sweet": 0.2665,
+   "swift": 0.2833,
+   "thief": 0.493,
+   "trash": 0.5248,
+   "trouble": 0.4364,
+   "whiskey": 0.5595,
+   "whistle": 0.3605,
+   "window": 0.4351,
+   "wish": 0.3811
+  }
+ }
+}

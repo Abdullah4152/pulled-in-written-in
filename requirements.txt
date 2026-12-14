@@ -1,0 +1,15 @@
+numpy>=2.3
+pandas>=3.0
+openpyxl>=3.1
+scipy>=1.18
+statsmodels>=0.15
+scikit-learn>=1.9
+matplotlib>=3.11
+mne>=1.12
+torch>=2.12
+transformers>=5.13
+peft>=0.22
+datasets>=5.0
+huggingface_hub>=1.22
+safetensors>=0.8
+psutil>=7.2

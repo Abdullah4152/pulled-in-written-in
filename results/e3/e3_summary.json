@@ -1,0 +1,236 @@
+{
+ "sessions": 546,
+ "sessions_left_out_for_channel_count": 18,
+ "participants": 185,
+ "participants_with_spoken_false_alarm": 163,
+ "items_by_condition": {
+  "HIT": 94378,
+  "CR": 49345,
+  "FA_other": 12274,
+  "FA_spoken": 490
+ },
+ "fa_spoken_items_in_model": 490,
+ "regions": {
+  "front": [
+   "E4",
+   "E5",
+   "E6",
+   "E10",
+   "E11",
+   "E12",
+   "E16",
+   "E18",
+   "E19",
+   "E20"
+  ],
+  "par": [
+   "E54",
+   "E55",
+   "E61",
+   "E62",
+   "E67",
+   "E72",
+   "E77",
+   "E78",
+   "E79"
+  ]
+ },
+ "front_300_500": {
+  "mixed_model": {
+   "FA_spoken_minus_FA_other": {
+    "uV": 0.779,
+    "ci95": [
+     -0.131,
+     1.689
+    ],
+    "p": 0.0934
+   },
+   "FA_other_minus_CR": {
+    "uV": -0.332,
+    "ci95": [
+     -0.54,
+     -0.124
+    ],
+    "p": 0.00177
+   },
+   "HIT_minus_CR": {
+    "uV": 0.104,
+    "ci95": [
+     -0.01,
+     0.219
+    ],
+    "p": 0.0739
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": 0.343,
+    "ci95": [
+     -0.551,
+     1.237
+    ],
+    "p": 0.452
+   }
+  },
+  "paired_medians": {
+   "participants": 66,
+   "FA_spoken_minus_FA_other": {
+    "uV": 0.642,
+    "ci95": [
+     -0.621,
+     1.984
+    ]
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": 0.163,
+    "ci95": [
+     -1.115,
+     1.507
+    ]
+   },
+   "HIT_minus_CR": {
+    "uV": 0.264,
+    "ci95": [
+     0.094,
+     0.434
+    ]
+   }
+  },
+  "condition_means_uV": {
+   "CR": -0.47,
+   "FA_other": -0.927,
+   "FA_spoken": -0.225,
+   "HIT": -0.477
+  }
+ },
+ "par_500_800": {
+  "mixed_model": {
+   "FA_spoken_minus_FA_other": {
+    "uV": 0.284,
+    "ci95": [
+     -0.6,
+     1.167
+    ],
+    "p": 0.529
+   },
+   "FA_other_minus_CR": {
+    "uV": 0.088,
+    "ci95": [
+     -0.114,
+     0.29
+    ],
+    "p": 0.396
+   },
+   "HIT_minus_CR": {
+    "uV": 0.685,
+    "ci95": [
+     0.574,
+     0.796
+    ],
+    "p": 1.37e-33
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": -0.314,
+    "ci95": [
+     -1.182,
+     0.554
+    ],
+    "p": 0.479
+   }
+  },
+  "paired_medians": {
+   "participants": 66,
+   "FA_spoken_minus_FA_other": {
+    "uV": 0.289,
+    "ci95": [
+     -0.541,
+     1.188
+    ]
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": -0.372,
+    "ci95": [
+     -1.193,
+     0.436
+    ]
+   },
+   "HIT_minus_CR": {
+    "uV": 0.423,
+    "ci95": [
+     0.212,
+     0.637
+    ]
+   }
+  },
+  "condition_means_uV": {
+   "CR": -0.38,
+   "FA_other": -0.18,
+   "FA_spoken": 0.169,
+   "HIT": 0.358
+  }
+ },
+ "par_800_1200": {
+  "mixed_model": {
+   "FA_spoken_minus_FA_other": {
+    "uV": -0.386,
+    "ci95": [
+     -1.411,
+     0.64
+    ],
+    "p": 0.461
+   },
+   "FA_other_minus_CR": {
+    "uV": 0.378,
+    "ci95": [
+     0.143,
+     0.612
+    ],
+    "p": 0.00159
+   },
+   "HIT_minus_CR": {
+    "uV": 0.187,
+    "ci95": [
+     0.058,
+     0.316
+    ],
+    "p": 0.0044
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": -0.196,
+    "ci95": [
+     -1.203,
+     0.812
+    ],
+    "p": 0.703
+   }
+  },
+  "paired_medians": {
+   "participants": 66,
+   "FA_spoken_minus_FA_other": {
+    "uV": -0.096,
+    "ci95": [
+     -1.085,
+     0.937
+    ]
+   },
+   "FA_spoken_minus_HIT": {
+    "uV": 0.348,
+    "ci95": [
+     -0.691,
+     1.385
+    ]
+   },
+   "HIT_minus_CR": {
+    "uV": 0.052,
+    "ci95": [
+     -0.345,
+     0.471
+    ]
+   }
+  },
+  "condition_means_uV": {
+   "CR": -1.292,
+   "FA_other": -0.728,
+   "FA_spoken": -1.053,
+   "HIT": -1.067
+  }
+ }
+}

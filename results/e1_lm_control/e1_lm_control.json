@@ -1,0 +1,58 @@
+{
+ "lures": 353258,
+ "spoken": 902,
+ "lures_without_score": 787,
+ "pmi_spoken": -0.144,
+ "pmi_not_spoken": -0.126,
+ "logit_base": {
+  "spoken": {
+   "coef": 1.8677,
+   "se": 0.0745,
+   "p": 1.27e-138
+  },
+  "sim_max": {
+   "coef": 0.608,
+   "se": 0.0882,
+   "p": 5.44e-12
+  }
+ },
+ "logit_with_lm": {
+  "spoken": {
+   "coef": 1.8112,
+   "se": 0.0747,
+   "p": 9.43e-130
+  },
+  "pmi": {
+   "coef": 0.2612,
+   "se": 0.0076,
+   "p": 9.21e-259
+  },
+  "lp_none": {
+   "coef": 0.1133,
+   "se": 0.0046,
+   "p": 3.92e-133
+  },
+  "sim_max": {
+   "coef": 0.8195,
+   "se": 0.0893,
+   "p": 4.44e-20
+  }
+ },
+ "matched_3nn_pmi": {
+  "n": 902,
+  "fa_diff": 0.3585,
+  "ci95": [
+   0.3241,
+   0.3917
+  ],
+  "mean_pmi_gap": 0.0032
+ },
+ "within_word_pmi_matched": {
+  "n": 901,
+  "fa_diff": 0.358,
+  "ci95": [
+   0.3258,
+   0.3897
+  ]
+ }
+}

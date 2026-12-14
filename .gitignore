@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+fonts/
+results/runs_new/
+data/
+tmp_eeg/

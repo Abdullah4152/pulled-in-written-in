@@ -1,0 +1,77 @@
+"""Appendix tables for paper 2, written from saved results only.
+
+Run: python src/make_tables.py
+Writes results/tables/tab_study1.tex.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / "results" / "h8b"
+OUT = ROOT / "results" / "tables"
+OUT.mkdir(parents=True, exist_ok=True)
+S = json.loads((EXP / "h8b_summary.json").read_text())
+SEM = json.loads((EXP / "h8b_semantic.json").read_text())
+MODELS = [("gemma-3-1b-it", "Gemma~3 1B"), ("qwen3-1.7b", "Qwen3 1.7B"), ("gemma-3-4b-it", "Gemma~3 4B"),
+          ("olmo-3-7b-it", "OLMo~3 7B"), ("qwen3-8b", "Qwen3 8B"), ("llama-3.1-8b-it", "Llama~3.1 8B"),
+          ("gemma-3-12b-it", "Gemma~3 12B")]
+
+
+def f2(x):
+    return f"{x:.2f}".replace("0.", ".", 1) if x >= 0 else f"$-${abs(x):.2f}".replace("0.", ".", 1)
+
+
+def pts(v, ci):
+    lo, hi = (100 * c for c in ci)
+    lo_s = f"{lo:.1f}" if lo >= 0 else f"$-${abs(lo):.1f}"
+    return f"{100 * v:.1f} [{lo_s}, {hi:.1f}]"
+
+
+rows = []
+for key, name in MODELS:
+    a, b = S["model"][key + " (results)"], SEM["model"][key + " (results)"]
+    s2, va = a["S2_beyond_MBAS"], b["v_all"]
+    rows.append(" & ".join([
+        name,
+        f"{f2(a['P_false_recall']['spearman'])} [{f2(a['P_false_recall']['ci95'][0])}, {f2(a['P_false_recall']['ci95'][1])}]",
+        f2(a["S1_false_recognition"]["spearman"]),
+        pts(s2["model_coef_per_sd"], s2["coef_ci95"]),
+        f"{f2(s2['r2_MBAS_plus_model'])}",
+        pts(va["model_coef_per_sd"], va["ci95"]),
+        f2(va["partial_spearman"]),
+        f2(b["spearman_with_CDfreq"]),
+        f2(b["spearman_with_sim_glove"]),
+        f2(b["spearman_with_sim_minilm"]),
+        f"{a['S3_split_half_between_draws']:.3f}".replace("0.", ".", 1),
+    ]) + r" \\")
+mbas = S["model"][MODELS[0][0] + " (results)"]["ref_MBAS_false_recall"]["spearman"]
+r2b = S["model"][MODELS[0][0] + " (results)"]["S2_beyond_MBAS"]["r2_MBAS"]
+tex = r"""\begin{table}[h]
+\centering
+\caption{Study~1, every model. $\rho$: Spearman correlation of lure pull with false recall \citep{roediger2001} and
+false recognition \citep{chang2025} over the 55 lists. \emph{Beyond BAS}: extra false recall (percentage points) for
+one standard deviation of lure pull in a regression that also holds backward association strength, and the variance
+explained by both ($R^2$ with backward association alone: """ + f2(r2b) + r"""). \emph{Beyond all five}: the same with
+backward association, gist strength, frequency and the two vector similarities, and the partial Spearman correlation.
+The last four columns show that lure pull is not word frequency or vector similarity in disguise, and that it is stable
+across the 30 list labels (split-half Spearman). Backward association alone correlates with false recall at
+$\rho$ = """ + f2(mbas) + r""". Brackets: 95\% bootstrap intervals over lists (4,000 draws).}
+\label{tab:study1}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{2}{c}{$\rho$ with people} & \multicolumn{2}{c}{beyond BAS} & \multicolumn{2}{c}{beyond all five}
+ & \multicolumn{3}{c}{$\rho$ of lure pull with} & split \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+model & false recall & false recog. & points per SD & $R^2$ & points per SD & partial $\rho$ & frequency & GloVe
+ & MiniLM & half \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}}
+\end{table}
+"""
+(OUT / "tab_study1.tex").write_text(tex, encoding="utf-8")
+print(tex)
