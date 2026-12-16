@@ -10,9 +10,11 @@ mean AUC across participants with enough intrusions. Target 0.57 to 0.59.
 
 E2 (the new question): among extra-list intrusions spoken for the first time in the session, does pre-speech
 activity predict that the word is re-stored, i.e. spoken again later in the session, or later judged "old" when it
-appears among the recognition test's new words? Preregistered summary features: high-frequency activity
+appears among the recognition test's new words? Two summary features from earlier work: high-frequency activity
 (75 to 135 Hz) and theta (3 to 8 Hz), each averaged over all channels. Logistic regression with participant
-fixed effects, output position as a covariate, standard errors clustered by participant.
+fixed effects, output position as a covariate, standard errors clustered by participant. This analysis is exploratory.
+Its "said again" label also counts words that were studied in a later list and then correctly recalled; e2_repeat.py
+corrects this, and the paper reports that version.
 
     python e2_analysis.py --feat DIR [DIR ...] --out DIR
 """

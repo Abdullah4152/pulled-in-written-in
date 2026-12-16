@@ -1,0 +1,114 @@
+{
+ "sessions": {
+  "n": 3632,
+  "by_number_of_lists": {
+   "16": 2382,
+   "12": 1085,
+   "14": 164,
+   "13": 1
+  },
+  "with_final_free_recall": 2023,
+  "final_recall_before_test": 1.0
+ },
+ "studied_in_an_earlier_session": {
+  "not_spoken": 0.5529,
+  "spoken": 0.7228
+ },
+ "all_new_words": {
+  "not_spoken": {
+   "called_old": 0.1695,
+   "n": 352356
+  },
+  "spoken": {
+   "called_old": 0.571,
+   "n": 902
+  }
+ },
+ "never_studied_before": {
+  "not_spoken": {
+   "called_old": 0.1555,
+   "n": 157538
+  },
+  "spoken": {
+   "called_old": 0.624,
+   "n": 250
+  }
+ },
+ "never_studied_nor_tested_before": {
+  "not_spoken": {
+   "called_old": 0.1591,
+   "n": 114058
+  },
+  "spoken": {
+   "called_old": 0.6782,
+   "n": 174
+  }
+ },
+ "first_session_only": {
+  "not_spoken": {
+   "called_old": 0.1902,
+   "n": 24879
+  },
+  "spoken": {
+   "called_old": 0.6053,
+   "n": 38
+  }
+ },
+ "said_only_in_final_recall": {
+  "not_spoken": {
+   "called_old": 0.7449,
+   "n": 243
+  }
+ },
+ "matched_same_history": {
+  "n": 864,
+  "people": 188,
+  "diff": 0.3546,
+  "ci95_people": [
+   0.3046,
+   0.4117
+  ]
+ },
+ "called_old_gap": {
+  "not_spoken": {
+   "mean": 0.1695,
+   "ci95_people": [
+    0.1543,
+    0.1856
+   ]
+  },
+  "spoken": {
+   "mean": 0.571,
+   "ci95_people": [
+    0.5006,
+    0.6455
+   ]
+  }
+ },
+ "matched_related": {
+  "n": 902,
+  "people": 189,
+  "diff": 0.3477,
+  "ci95_people": [
+   0.2999,
+   0.4037
+  ]
+ },
+ "matched_predictable": {
+  "n": 902,
+  "people": 189,
+  "diff": 0.3585,
+  "ci95_people": [
+   0.3054,
+   0.4167
+  ]
+ },
+ "matched_same_word": {
+  "words": 570,
+  "diff": 0.3607,
+  "ci95_people": [
+   0.3119,
+   0.4252
+  ]
+ }
+}

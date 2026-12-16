@@ -1,7 +1,7 @@
 """Appendix tables for paper 2, written from saved results only.
 
 Run: python src/make_tables.py
-Writes results/tables/tab_study1.tex.
+Writes results/tables/tab_study1.tex and tab_heldout.tex.
 """
 import json
 from pathlib import Path
@@ -74,4 +74,40 @@ model & false recall & false recog. & points per SD & $R^2$ & points per SD & pa
 \end{table}
 """
 (OUT / "tab_study1.tex").write_text(tex, encoding="utf-8")
+print(tex)
+
+# second table: left-out lists and corrected permutation tests (experiments/analysis/h8b_heldout.py)
+HO = json.loads((EXP / "h8b_heldout.json").read_text())
+
+
+def pv(p):
+    return "$<$.001" if p < .001 else f"{p:.3f}".replace("0.", ".", 1)
+
+
+rows = []
+for key, name in MODELS:
+    h = HO[key + " (results)"]
+    rows.append(" & ".join([name, f2(h["q2_bas_pull"]), pv(h["p_beyond_bas"]), pv(h["p_beyond_bas_holm"]),
+                            f2(h["q2_five_pull"]), pv(h["p_beyond_five"]), pv(h["p_beyond_five_holm"])]) + r" \\")
+h0 = HO[MODELS[0][0] + " (results)"]
+tex = r"""\begin{table}[h]
+\centering
+\caption{Study~1, stricter checks. \emph{Left-out $R^2$}: share of the variance in false recall that the regression with
+lure pull predicts in a list that was left out of the fit. Without lure pull it is """ + f2(h0["q2_bas"]) + r""" for backward association
+alone and """ + f2(h0["q2_five"]) + r""" for all five predictors. $p$: permutation test of lure pull with the other predictors held fixed
+(20,000 permutations), before and after Holm correction over the seven models.}
+\label{tab:heldout}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{with backward association} & \multicolumn{3}{c}{with all five predictors} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+model & left-out $R^2$ & $p$ & corrected $p$ & left-out $R^2$ & $p$ & corrected $p$ \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+(OUT / "tab_heldout.tex").write_text(tex, encoding="utf-8")
 print(tex)

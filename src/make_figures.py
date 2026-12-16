@@ -6,7 +6,8 @@ Reads only saved results:
   data/drm55/55 DRM list-Supplementary Material-08-16-24.xlsx        (human norms, Chang et al. 2025; not included)
   results/e1/                                                        (Study 2: PEERS behaviour)
   results/e1_lm_control/e1_lm_control.json                           (Study 2: LM-predictability control)
-  results/e2/e2_summary.json                                         (Study 3: pre-speech EEG)
+  results/e1_exposure/e1_exposure.json                               (Study 2: earlier sessions; people resampled)
+  results/e2_repeat/e2_repeat.json                                   (Study 3: pre-speech EEG, corrected labels)
 Writes results/figures/fig_*.pdf (+ .png previews) and results/figures/numbers.json with every plotted value.
 Illustrations (word constellation, EEG traces, the 'sleep' example) are schematic and say so in the captions.
 """
@@ -41,7 +42,8 @@ NORMS["lure"] = NORMS["list"].str.strip()
 NORMS = NORMS.set_index("lure")
 E1 = json.loads((EXP / "e1" / "e1_summary.json").read_text())
 LMC = json.loads((EXP / "e1_lm_control" / "e1_lm_control.json").read_text())
-E2 = json.loads((EXP / "e2" / "e2_summary.json").read_text())
+E1X = json.loads((EXP / "e1_exposure" / "e1_exposure.json").read_text())
+E2 = json.loads((EXP / "e2_repeat" / "e2_repeat.json").read_text())
 DARK = {fs.BLUE: "#2f58a8", fs.ORANGE: "#a65f0f", fs.VIOLET: "#5b3fa8", fs.TEAL: fs.TEAL_D}
 
 
@@ -67,7 +69,7 @@ H = C.h
 PW, PY, PH = 176, 34, H - 38
 PX = [4, 187, 370]
 THEME = [(fs.BLUE, fs.BLUE_T, "1", "Pulled in", "the meaning of a list activates\na word that was never shown"),
-         (fs.VIOLET, fs.VIOLET_T, "2", "Said aloud", "the error is spoken; the brain state\njust before hints at what comes next"),
+         (fs.VIOLET, fs.VIOLET_T, "2", "Said aloud", "the error is spoken; the brain state\njust before it already looks different"),
          (fs.ORANGE, fs.ORANGE_T, "3", "Written in", "minutes later, the spoken error\nfeels like a studied word")]
 for x, (col, tint, n, t, sub) in zip(PX, THEME):
     C.box(x, PY, PW, PH, fc=fs.PANEL, r=9, z=0)
@@ -91,7 +93,7 @@ for i, wd in enumerate(words):
 C.box(cx - 19, cy - 9, 38, 18, fc=fs.PINK_T, ec=fs.PINK, r=5, lw=0.9, ls=(0, (2.2, 1.4)), z=6)
 C.text(cx, cy + 0.5, "sleep", size=7.6, color="#a93c64", ha="center", weight="medium", z=7)
 C.lm(PX[0] + 22, 62, 22)
-C.text(PX[0] + 38, 66, "a language model reads the list:", size=5.6, color=fs.TEXT2)
+C.text(PX[0] + 38, 67.5, "a language model reads the list:", size=5.6, color=fs.TEXT2)
 C.rich(PX[0] + 38, 55, [("how strongly does it ", None), ("predict “sleep”", {"hl": fs.BLUE_T})], size=5.9)
 C.chip(PX[0] + PW / 2, 42, "Study 1 · 7 language models · 55 classic lists", fc=fs.BLUE_T, tc=DARK[fs.BLUE],
        size=5.5, pad=0.32)
@@ -110,9 +112,9 @@ for k, (off, sd) in enumerate([(12, 3), (0, 5), (-12, 7)]):
 C.ax.plot([tx + tw * 0.86] * 2, [ty - 24, ty + 24], color=fs.TEXT, lw=0.8, zorder=5)
 C.text(tx + tw * 0.86 + 3, ty + 20, "speech\nonset", size=5.0, color=fs.TEXT2, va="top", linespacing=1.05)
 C.text(tx + tw * 0.71, ty - 29, "0.5 s", size=5.4, color=DARK[fs.VIOLET], ha="center")
-C.rich(x0 + 12, 72, [("lower ", None), ("theta", {"hl": fs.VIOLET_T, "color": DARK[fs.VIOLET]}),
-                     (" before an error →", None)], size=5.9)
-C.text(x0 + 12, 61, "the error is more likely to come back", size=5.9)
+C.rich(x0 + 12, 72, [("weaker ", None), ("brain rhythms", {"hl": fs.VIOLET_T, "color": DARK[fs.VIOLET]}),
+                     (" before an error", None)], size=5.9)
+C.text(x0 + 12, 61, "than before a correct recall", size=5.9)
 C.chip(x0 + PW / 2, 42, "Study 3 · scalp EEG · 219 people", fc=fs.VIOLET_T, tc=DARK[fs.VIOLET], size=5.5, pad=0.32)
 
 # panel 3: the recognition test
@@ -365,9 +367,9 @@ ab.set_xlabel("share called “old”", labelpad=1.5)
 fs.clean(ab, grid="x")
 ab.spines["left"].set_visible(False)
 # c: matched comparisons
-rows = [("equally related\nnew words", E1["matched_3nn"]["fa_diff"], E1["matched_3nn"]["ci95_fa_diff"]),
-        ("the same word,\nunspoken by others", E1["within_word"]["mean_diff"], E1["within_word"]["ci95"]),
-        ("equally predictable\nfor an LM", LMC["matched_3nn_pmi"]["fa_diff"], LMC["matched_3nn_pmi"]["ci95"])]
+rows = [("equally related\nnew words", "matched_related"), ("the same word,\nunspoken by others", "matched_same_word"),
+        ("equally predictable\nfor an LM", "matched_predictable"), ("same history in\nearlier sessions", "matched_same_history")]
+rows = [(lab, E1X[k]["diff"], E1X[k]["ci95_people"]) for lab, k in rows]
 numbers["study2_effects"] = {r[0].replace("\n", " "): [r[1]] + list(r[2]) for r in rows}
 ac = C.axes_at(474, 38, 66, 124)
 yv = np.arange(len(rows))[::-1]
@@ -376,13 +378,13 @@ for yy_, (lab, v, ci) in zip(yv, rows):
     ac.plot(ci, [yy_, yy_], color=DARK[fs.ORANGE], lw=1.2, solid_capstyle="round", zorder=3)
     ac.plot(v, yy_, "o", color=fs.ORANGE, ms=4.0, zorder=4, mec="white", mew=0.5)
 ac.set_yticks(yv)
-ac.set_yticklabels([r[0] for r in rows], fontsize=5.4, linespacing=1.05)
+ac.set_yticklabels([r[0] for r in rows], fontsize=5.2, linespacing=1.05)
 ac.tick_params(axis="y", length=0)
 ac.set_xlim(0, 0.45)
 ac.set_xticks([0, 0.2, 0.4])
 ac.set_xticklabels(["0", ".2", ".4"])
 ac.set_xlabel("extra share “old”", labelpad=1.5)
-ac.set_ylim(-0.6, 2.6)
+ac.set_ylim(-0.6, 3.6)
 fs.clean(ac, grid="x")
 ac.spines["left"].set_visible(False)
 save(fig, "fig_written")
@@ -405,7 +407,7 @@ for k, (off, sd) in enumerate([(14, 11), (0, 12), (-14, 13)]):
 C.ax.plot([tx + tw * 0.86] * 2, [y0 + 2, y0 + 58], color=fs.TEXT, lw=0.8, zorder=5)
 C.text(tx + tw * 0.86 + 3, y0 + 54, "speech\nonset", size=5.0, color=fs.TEXT2, va="top", linespacing=1.05)
 C.text(tx + tw * 0.72, y0 - 3, "500 ms", size=5.4, color=DARK[fs.VIOLET], ha="center")
-C.arrow(232, y0 + 28, 250, y0 + 28, lw=1.0)
+C.arrow(222, y0 + 28, 238, y0 + 28, lw=1.0)
 rng = np.random.default_rng(4)
 shade = [fs.VIOLET_T, fs.VIOLET_L, "#a58ddd", fs.VIOLET]
 gx = 256
@@ -422,7 +424,7 @@ C.rich(364, y0 + 46, [("decoder:", {"weight": "medium"}), (" correct recall or "
                       ("error", {"hl": fs.PINK_T})], size=6.0)
 C.box(356, y0 - 2, 184, 26, fc="white", ec=fs.PANEL_EDGE, r=6, z=2)
 C.rich(364, y0 + 8, [("theta", {"hl": fs.VIOLET_T}), (" and ", None), ("high-frequency", {"hl": fs.BLUE_T}),
-                     (" power: said again?", None)], size=6.0)
+                     (" power: will it return?", None)], size=6.0)
 # lower panels
 BY, BH = 4, H - TOP - 10
 PXS = [(4, 188), (198, 172), (376, 170)]
@@ -430,31 +432,37 @@ for x, w in PXS:
     C.box(x, BY, w, BH, fc=fs.PANEL, r=9, z=0)
 C.title(14, BY + BH - 20, "b", "Errors are decodable")
 C.title(208, BY + BH - 20, "c", "Quieter before an error")
-C.title(386, BY + BH - 20, "d", "Lower theta, more repeats")
-auc = np.sort(np.array(list(E2["E4_auc_by_participant"].values()), dtype=float))
-e4 = E2["E4_correct_vs_intrusion"]
-assert len(auc) == e4["n_participants"]
-numbers["study3_auc"] = {"n": int(len(auc)), "mean": float(auc.mean()), "ci95": e4["ci95_mean"],
-                         "share_above_half": float((auc > 0.5).mean())}
-ab = C.axes_at(36, BY + 30, 148, 94)
-xs = np.arange(len(auc))
-ab.bar(xs, auc - 0.5, bottom=0.5, width=1.0, color=[fs.VIOLET if v > 0.5 else fs.GREY_L for v in auc], lw=0,
-       zorder=2)
-ab.axhspan(0.57, 0.59, color=fs.ORANGE_T, zorder=1)
-ab.axhline(0.5, color=fs.TEXT, lw=0.7, zorder=3)
-ab.axhline(auc.mean(), color=DARK[fs.VIOLET], lw=0.8, ls=(0, (2, 1.5)), zorder=4)
-ab.text(4, auc.mean() + 0.008, "mean", fontsize=5.3, color=DARK[fs.VIOLET], va="bottom")
-ab.text(4, 0.565, "earlier study", fontsize=5.0, color=DARK[fs.ORANGE], va="top")
-ab.set_xlim(-1, len(auc))
-ab.set_ylim(0.38, 0.84)
-ab.set_xticks([])
-ab.set_xlabel("219 people, sorted", labelpad=2)
-ab.set_ylabel("AUC", labelpad=1.5)
-fs.clean(ab, grid="y")
+C.title(386, BY + BH - 20, "d", "Does it come back?")
+sep = E2["separating_errors_from_correct"]
+rows = [("pause before\nthe word", "gap_since_previous_word_alone", fs.GREY), ("position in\nthe recall", "output_position_alone", fs.GREY),
+        ("EEG", "eeg", fs.VIOLET), ("EEG, at\nequal timing", "eeg_same_timing_only", fs.VIOLET)]
+numbers["study3_auc"] = {k: {q: sep[k][q] for q in ("n_people", "mean", "ci95", "share_above_half")} for _, k, _ in rows}
+ab = C.axes_at(60, BY + 33, 124, 93)
+jit = np.random.default_rng(2)
+for i, (lab, k, col) in enumerate(rows):
+    y_ = len(rows) - 1 - i
+    v = np.array(sep[k]["by_person"])
+    ab.scatter(v, y_ + jit.uniform(-0.27, 0.27, len(v)), s=2.0, color=fs.VIOLET_L if col == fs.VIOLET else fs.GREY_L, lw=0,
+               alpha=0.75, zorder=2)
+    ab.plot(sep[k]["ci95"], [y_, y_], color=DARK.get(col, fs.TEXT), lw=2.2, solid_capstyle="round", zorder=4)
+    ab.plot(sep[k]["mean"], y_, "o", color=DARK.get(col, fs.TEXT), ms=4.4, mec="white", mew=0.6, zorder=5)
+    ab.text(0.865, y_, f"{sep[k]['mean']:.2f}".lstrip("0"), fontsize=5.8, ha="right", va="center", color=DARK.get(col, fs.TEXT),
+            weight="medium", zorder=6)
+ab.axvline(0.5, color=fs.TEXT, lw=0.7, zorder=3)
+ab.set_yticks(range(len(rows))[::-1])
+ab.set_yticklabels([r_[0] for r_ in rows], fontsize=5.3, linespacing=1.05)
+ab.tick_params(axis="y", length=0)
+ab.set_xlim(0.36, 0.87)
+ab.set_ylim(-0.55, 3.55)
+ab.set_xticks([0.4, 0.5, 0.6, 0.7, 0.8])
+ab.set_xticklabels([".4", ".5", ".6", ".7", ".8"])
+ab.set_xlabel("error or correct recall? (AUC)", labelpad=1.5)
+fs.clean(ab, grid="x")
+ab.spines["left"].set_visible(False)
 # c: mean power by outcome
-pw = {"theta": E2["E2_restorage"]["mean_theta"], "high-frequency": E2["E2_restorage"]["mean_hfa"]}
+pw = {"theta": E2["mean_power"]["theta"], "high-frequency": E2["mean_power"]["high"]}
 numbers["study3_power"] = pw
-ac = C.axes_at(240, BY + 30, 122, 94)
+ac = C.axes_at(245, BY + 33, 117, 93)
 groups = [("correct", "correct\nrecall", fs.TEAL), ("pli", "earlier-list\nerror", fs.BLUE),
           ("eli", "new-word\nerror", fs.ORANGE)]
 for gi, (feat, vals) in enumerate(pw.items()):
@@ -465,37 +473,36 @@ for gi, (feat, vals) in enumerate(pw.items()):
 ac.axhline(0, color=fs.TEXT, lw=0.7, zorder=4)
 ac.set_xticks([])
 ac.set_ylim(-0.1, 0.035)
-ac.set_ylabel("pre-speech power (z)", labelpad=1.5)
+ac.set_ylabel("pre-speech power (z)", labelpad=0.5)
 fs.clean(ac, grid="y")
 for j, (k, lab, col) in enumerate(groups):
     lx_ = [208, 248, 306][j]
     C.ax.add_patch(plt.Rectangle((lx_, BY + 9), 6, 6, fc=col, ec="none", zorder=6))
     C.text(lx_ + 8, BY + 12, ["correct", "earlier-list error", "new-word error"][j], size=4.9)
-# d: coefficients
-rs = E2["E2_restorage"]["models"]
-rows = [("theta", "said again", rs["restored_said"]["theta_coef"], rs["restored_said"]["theta_ci95"], fs.VIOLET),
-        ("high-freq.", "said again", rs["restored_said"]["hfa_coef"], rs["restored_said"]["hfa_ci95"], fs.VIOLET),
-        ("theta", "called old", rs["lure_old"]["theta_coef"], rs["lure_old"]["theta_ci95"], fs.GREY),
-        ("high-freq.", "called old", rs["lure_old"]["hfa_coef"], rs["lure_old"]["hfa_ci95"], fs.GREY)]
-numbers["study3_coefs"] = {f"{r[0]} / {r[1]}": [r[2]] + list(r[3]) for r in rows}
-ad = C.axes_at(444, BY + 32, 96, 92)
-yv = [3.2, 2.2, 0.9, -0.1]
-for y_, (feat, out, v, ci, col) in zip(yv, rows):
-    ad.plot(ci, [y_, y_], color=col, lw=1.3, solid_capstyle="round", zorder=3)
-    ad.plot(v, y_, "o", color=col, ms=4.2, mec="white", mew=0.5, zorder=4)
-ad.axvline(0, color=fs.TEXT, lw=0.7, zorder=2)
-ad.set_yticks(yv)
-ad.set_yticklabels([r[0] for r in rows], fontsize=5.5)
-ad.tick_params(axis="y", length=0)
-ad.text(-0.72, 3.72, "said again later", fontsize=5.6, color=DARK[fs.VIOLET], weight="medium",
-        bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none"), zorder=5)
-ad.text(-0.72, 1.42, "called “old” at test", fontsize=5.6, color=fs.TEXT2,
-        bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none"), zorder=5)
-ad.set_xlim(-0.75, 0.7)
-ad.set_ylim(-0.7, 4.1)
-ad.set_xlabel("effect (log-odds per SD)", labelpad=1.5)
-fs.clean(ad, grid="x")
-ad.spines["left"].set_visible(False)
+# d: effect of each frequency on whether a first-time error is said again
+bd = E2["bands"]
+numbers["study3_bands"] = {k: [v["coef"], *v["ci95"], v["p"], v["p_holm"]] for k, v in bd.items()}
+numbers["study3_main"] = {k: [E2["main"][k]["coef"], *E2["main"][k]["ci95"], E2["main"][k]["p"]] for k in ("theta_", "high_")}
+ad = C.axes_at(408, BY + 33, 132, 93)
+xx = np.arange(len(bd))
+ad.axvspan(-0.45, 2.45, color=fs.VIOLET_T, zorder=1, lw=0)
+for x_, (k, v) in zip(xx, bd.items()):
+    col = fs.VIOLET if v["ci95"][1] < 0 else fs.GREY
+    ad.plot([x_, x_], v["ci95"], color=col, lw=1.3, solid_capstyle="round", zorder=3)
+    ad.plot(x_, v["coef"], "o", color=col, ms=4.0, mec="white", mew=0.5, zorder=4)
+ad.axhline(0, color=fs.TEXT, lw=0.7, zorder=2)
+ad.text(1.0, 0.205, "theta", fontsize=5.6, color=DARK[fs.VIOLET], ha="center", va="center")
+ad.text(9.4, 0.192, "below zero: lower power\nbefore errors that return", fontsize=5.0, color=fs.TEXT2, ha="right", va="center",
+        linespacing=1.1)
+ad.set_xticks(xx)
+ad.set_xticklabels(list(bd), fontsize=5.0)
+ad.set_xlim(-0.6, 9.6)
+ad.set_ylim(-0.26, 0.235)
+ad.set_yticks([-0.2, -0.1, 0, 0.1, 0.2])
+ad.set_yticklabels(["−.2", "−.1", "0", ".1", ".2"])
+ad.set_xlabel("frequency (Hz)", labelpad=1.5)
+ad.set_ylabel("log-odds per SD", labelpad=1)
+fs.clean(ad, grid="y")
 save(fig, "fig_brain")
 
 (OUT / "numbers.json").write_text(json.dumps(numbers, indent=1))
