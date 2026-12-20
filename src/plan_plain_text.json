@@ -1,0 +1,229 @@
+{
+ "root": "results/plain_text_new",
+ "queue": [
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-1b-pt",
+   "tag": "gemma-3-1b-pt",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-1b-it",
+   "tag": "gemma-3-1b-it",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-1.7B-Base",
+   "tag": "qwen3-1.7b-base",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-1.7B",
+   "tag": "qwen3-1.7b",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-4b-pt",
+   "tag": "gemma-3-4b-pt",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-4b-it",
+   "tag": "gemma-3-4b-it",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "allenai/Olmo-3-1025-7B",
+   "tag": "olmo-3-1025-7b",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "tag": "olmo-3-7b-instruct",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "meta-llama/Llama-3.1-8B",
+   "tag": "llama-3.1-8b",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "tag": "llama-3.1-8b-instruct",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-8B",
+   "tag": "qwen3-8b",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-12b-it",
+   "tag": "gemma-3-12b-it",
+   "bs": 4,
+   "accum": 4,
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-14B-Base",
+   "tag": "qwen3-14b-base",
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "Qwen/Qwen3-14B",
+   "tag": "qwen3-14b",
+   "bs": 4,
+   "accum": 4,
+   "lists": "src/drm55_lists.json"
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-27b-pt",
+   "tag": "gemma-3-27b-pt",
+   "lists": "src/drm55_lists.json",
+   "devices": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "pull",
+   "model": "google/gemma-3-27b-it",
+   "tag": "gemma-3-27b-it",
+   "bs": 2,
+   "accum": 8,
+   "lists": "src/drm55_lists.json",
+   "devices": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "errors",
+   "model": "Qwen/Qwen3-4B-Base",
+   "tag": "qwen3-4b-base",
+   "events": "data/peers_errors.jsonl"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-4B-Base",
+   "tag": "qwen3-4b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "0/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-4B-Base",
+   "tag": "qwen3-4b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "1/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-4B-Base",
+   "tag": "qwen3-4b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "2/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-4B-Base",
+   "tag": "qwen3-4b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "3/4"
+  },
+  {
+   "kind": "errors",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "events": "data/peers_errors.jsonl"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "0/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "1/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "2/4"
+  },
+  {
+   "kind": "lures",
+   "model": "Qwen/Qwen3-8B-Base",
+   "tag": "qwen3-8b-base",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "3/4"
+  },
+  {
+   "kind": "errors",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "events": "data/peers_errors.jsonl"
+  },
+  {
+   "kind": "lures",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "0/4"
+  },
+  {
+   "kind": "lures",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "1/4"
+  },
+  {
+   "kind": "lures",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "2/4"
+  },
+  {
+   "kind": "lures",
+   "model": "google/gemma-3-12b-pt",
+   "tag": "gemma-3-12b-pt",
+   "sessions": "data/peers_sessions.jsonl",
+   "part": "3/4"
+  }
+ ]
+}

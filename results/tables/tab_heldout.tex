@@ -3,7 +3,7 @@
 \caption{Study~1, stricter checks. \emph{Left-out $R^2$}: share of the variance in false recall that the regression with
 lure pull predicts in a list that was left out of the fit. Without lure pull it is .51 for backward association
 alone and .46 for all five predictors. $p$: permutation test of lure pull with the other predictors held fixed
-(20,000 permutations), before and after Holm correction over the seven models.}
+(20,000 permutations), before and after Holm correction over the nine models.}
 \label{tab:heldout}
 \small
 \begin{tabular}{lcccccc}
@@ -13,12 +13,14 @@ alone and .46 for all five predictors. $p$: permutation test of lure pull with t
 model & left-out $R^2$ & $p$ & corrected $p$ & left-out $R^2$ & $p$ & corrected $p$ \\
 \midrule
 Gemma~3 1B & .53 & .058 & .115 & .50 & .007 & .014 \\
-Qwen3 1.7B & .56 & .004 & .023 & .52 & .003 & .007 \\
-Gemma~3 4B & .58 & .002 & .011 & .58 & $<$.001 & $<$.001 \\
-OLMo~3 7B & .57 & .004 & .023 & .53 & $<$.001 & .004 \\
-Qwen3 8B & .56 & .010 & .029 & .53 & .002 & .006 \\
-Llama~3.1 8B & .56 & .006 & .026 & .55 & $<$.001 & .004 \\
+Qwen3 1.7B & .56 & .004 & .027 & .52 & .003 & .010 \\
+Gemma~3 4B & .58 & .002 & .014 & .58 & $<$.001 & $<$.001 \\
+OLMo~3 7B & .57 & .004 & .027 & .53 & $<$.001 & .006 \\
+Qwen3 8B & .56 & .010 & .039 & .53 & .002 & .009 \\
+Llama~3.1 8B & .56 & .006 & .033 & .55 & $<$.001 & .006 \\
 Gemma~3 12B & .52 & .122 & .122 & .49 & .051 & .051 \\
+Qwen3 14B & .53 & .029 & .088 & .51 & .004 & .011 \\
+Gemma~3 27B & .57 & .003 & .024 & .55 & .002 & .009 \\
 \bottomrule
 \end{tabular}
 \end{table}

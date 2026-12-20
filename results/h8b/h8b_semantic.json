@@ -360,6 +360,106 @@
     "above_0": true,
     "partial_spearman": 0.4188
    }
+  },
+  "gemma-3-27b-it (results)": {
+   "spearman_with_CDfreq": 0.0828,
+   "spearman_with_sim_glove": 0.2701,
+   "spearman_with_sim_minilm": 0.4245,
+   "i_MGS": {
+    "model_coef_per_sd": 0.064,
+    "ci95": [
+     0.0213,
+     0.1046
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4052
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0611,
+    "ci95": [
+     0.0221,
+     0.0964
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3681
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.057,
+    "ci95": [
+     0.018,
+     0.0935
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3601
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0601,
+    "ci95": [
+     0.0216,
+     0.096
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3793
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0654,
+    "ci95": [
+     0.0194,
+     0.106
+    ],
+    "above_0": true,
+    "partial_spearman": 0.4116
+   }
+  },
+  "qwen3-14b (results)": {
+   "spearman_with_CDfreq": -0.0786,
+   "spearman_with_sim_glove": 0.278,
+   "spearman_with_sim_minilm": 0.4911,
+   "i_MGS": {
+    "model_coef_per_sd": 0.0592,
+    "ci95": [
+     0.009,
+     0.1056
+    ],
+    "above_0": true,
+    "partial_spearman": 0.333
+   },
+   "ii_CDfreq": {
+    "model_coef_per_sd": 0.0488,
+    "ci95": [
+     0.01,
+     0.0848
+    ],
+    "above_0": true,
+    "partial_spearman": 0.2682
+   },
+   "iii_GloVe": {
+    "model_coef_per_sd": 0.0422,
+    "ci95": [
+     0.0036,
+     0.0804
+    ],
+    "above_0": true,
+    "partial_spearman": 0.2569
+   },
+   "iv_MiniLM": {
+    "model_coef_per_sd": 0.0497,
+    "ci95": [
+     0.0123,
+     0.0882
+    ],
+    "above_0": true,
+    "partial_spearman": 0.2963
+   },
+   "v_all": {
+    "model_coef_per_sd": 0.0666,
+    "ci95": [
+     0.0202,
+     0.1133
+    ],
+    "above_0": true,
+    "partial_spearman": 0.3719
+   }
   }
  },
  "lists": {

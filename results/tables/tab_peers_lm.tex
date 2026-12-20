@@ -1,0 +1,26 @@
+\begin{table}[h]
+\centering
+\caption{Language models on the PEERS words. \emph{Everyday errors} (Study~1): how often, in percent, the word a person
+said by mistake scores higher than a word the person did not say, when the model reads the list, when it reads no list,
+and for the difference of the two scores; guessing gives 50. \emph{Equal predictability} (Study~3): how much more predictable
+spoken errors were than the same person's other new test words (in log-probability; negative: less predictable), and the extra
+share of spoken errors called ``old'' against equally predictable words, in percentage points. Brackets: 95\% bootstrap
+intervals over people. Figure~\ref{fig:written}c shows a separate run of Qwen3 4B Base, which gives 36 [31, 42].}
+\label{tab:peerslm}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{everyday errors (Study~1)} & \multicolumn{2}{c}{equal predictability (Study~3)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+score & list & no list & difference & predictability gap & points ``old'' \\
+\midrule
+Qwen3 4B Base & 69 [68, 71] & 55 [54, 57] & 68 [66, 70] & $-0.02$ [$-0.06$, $0.03$] & 35 [30, 40] \\
+Qwen3 8B Base & 69 [68, 70] & 55 [54, 56] & 66 [64, 68] & $-0.15$ [$-0.21$, $-0.08$] & 36 [31, 42] \\
+Gemma~3 12B (base) & 68 [67, 69] & 55 [54, 56] & 67 [64, 69] & $-0.07$ [$-0.14$, $0.01$] & 36 [31, 42] \\
+GloVe, mean of the list & 67 [66, 68] & & & & \\
+GloVe, closest list word & 73 [71, 74] & & & & \\
+\bottomrule
+\end{tabular}}
+\end{table}

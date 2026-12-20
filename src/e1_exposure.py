@@ -1,4 +1,4 @@
-"""Study 2, extra controls: were the spoken errors simply familiar from earlier sessions, and do the intervals hold
+"""Study 3, extra controls: were the spoken errors simply familiar from earlier sessions, and do the intervals hold
 when people, not words, are resampled?
 
 PEERS draws the words of every session from one pool, so a new test word may have been studied (or shown as a new test

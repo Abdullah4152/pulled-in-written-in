@@ -1,0 +1,87 @@
+{
+ "errors": 16939,
+ "people": 235,
+ "ranked_higher": {
+  "vectors_mean": {
+   "mean": 0.6719,
+   "ci95_people": [
+    0.6632,
+    0.6815
+   ]
+  },
+  "vectors_closest": {
+   "mean": 0.7283,
+   "ci95_people": [
+    0.7137,
+    0.7446
+   ]
+  },
+  "gemma-3-12b-pt": {
+   "mean": 0.6838,
+   "ci95_people": [
+    0.6737,
+    0.695
+   ]
+  },
+  "qwen3-4b-base": {
+   "mean": 0.6948,
+   "ci95_people": [
+    0.6836,
+    0.7074
+   ]
+  },
+  "qwen3-8b-base": {
+   "mean": 0.6911,
+   "ci95_people": [
+    0.6804,
+    0.7037
+   ]
+  }
+ },
+ "model_minus_vectors_mean": {
+  "gemma-3-12b-pt": {
+   "mean": 0.0119,
+   "ci95_people": [
+    0.0069,
+    0.0175
+   ]
+  },
+  "qwen3-4b-base": {
+   "mean": 0.0229,
+   "ci95_people": [
+    0.0169,
+    0.0296
+   ]
+  },
+  "qwen3-8b-base": {
+   "mean": 0.0193,
+   "ci95_people": [
+    0.0136,
+    0.026
+   ]
+  }
+ },
+ "model_minus_vectors_closest": {
+  "gemma-3-12b-pt": {
+   "mean": -0.0446,
+   "ci95_people": [
+    -0.0537,
+    -0.0359
+   ]
+  },
+  "qwen3-4b-base": {
+   "mean": -0.0336,
+   "ci95_people": [
+    -0.0418,
+    -0.0257
+   ]
+  },
+  "qwen3-8b-base": {
+   "mean": -0.0372,
+   "ci95_people": [
+    -0.0455,
+    -0.0293
+   ]
+  }
+ }
+}

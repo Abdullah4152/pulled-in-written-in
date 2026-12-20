@@ -1,14 +1,14 @@
-"""Figures for paper 2: teaser, Study 1 (pull), Study 2 (written in), Study 3 (brain).
+"""Figures for paper 2: teaser, Study 1 (pulled in), Study 2 (said aloud: pre-speech EEG), Study 3 (written in).
 
 Run: python src/make_figures.py
 Reads only saved results:
-  results/h8b/h8b_summary.json, h8b_semantic.json                    (Study 1: 7 LMs x 55 DRM lists)
+  results/h8b/h8b_summary.json, h8b_semantic.json                    (Study 1: 9 LMs x 55 DRM lists)
   data/drm55/55 DRM list-Supplementary Material-08-16-24.xlsx        (human norms, Chang et al. 2025; not included)
-  results/e1/                                                        (Study 2: PEERS behaviour)
-  results/e1_lm_control/e1_lm_control.json                           (Study 2: LM-predictability control)
-  results/e1_exposure/e1_exposure.json                               (Study 2: earlier sessions; people resampled)
-  results/e2_repeat/e2_repeat.json                                   (Study 3: pre-speech EEG, corrected labels)
-Writes results/figures/fig_*.pdf (+ .png previews) and results/figures/numbers.json with every plotted value.
+  results/e1/                                                        (Study 3: PEERS behaviour)
+  results/e1_lm_control/e1_lm_control.json                           (Study 3: LM-predictability control)
+  results/e1_exposure/e1_exposure.json                               (Study 3: earlier sessions; people resampled)
+  results/e2_repeat/e2_repeat.json                                   (Study 2: pre-speech EEG)
+Writes results/figures/fig_*.pdf (+ .png previews) and numbers.json with every plotted value.
 Illustrations (word constellation, EEG traces, the 'sleep' example) are schematic and say so in the captions.
 """
 import json
@@ -34,7 +34,7 @@ W = 5.5
 
 MODELS = [("gemma-3-1b-it", "Gemma 3 1B"), ("qwen3-1.7b", "Qwen3 1.7B"), ("gemma-3-4b-it", "Gemma 3 4B"),
           ("olmo-3-7b-it", "OLMo 3 7B"), ("qwen3-8b", "Qwen3 8B"), ("llama-3.1-8b-it", "Llama 3.1 8B"),
-          ("gemma-3-12b-it", "Gemma 3 12B")]
+          ("gemma-3-12b-it", "Gemma 3 12B"), ("qwen3-14b", "Qwen3 14B"), ("gemma-3-27b-it", "Gemma 3 27B")]
 S = json.loads((EXP / "h8b" / "h8b_summary.json").read_text())
 SEM = json.loads((EXP / "h8b" / "h8b_semantic.json").read_text())
 NORMS = pd.read_excel(ROOT / "data" / "drm55" / "55 DRM list-Supplementary Material-08-16-24.xlsx", sheet_name="data")
@@ -57,98 +57,90 @@ def sem(key):
 
 def save(fig, name):
     fig.savefig(OUT / f"{name}.pdf")
-    fig.savefig(OUT / f"{name}.png", dpi=260)
+    fig.savefig(OUT / f"{name}.png", dpi=240)
     plt.close(fig)
 
 
 # =====================================================================================================================
 # Figure 1: teaser
-fig = plt.figure(figsize=(W, 2.78))
+fig = plt.figure(figsize=(W, 3.15))
 C = fk.Canvas(fig)
 H = C.h
-PW, PY, PH = 176, 34, H - 38
+PW, PY, PH = 176, 30, H - 34
 PX = [4, 187, 370]
 THEME = [(fs.BLUE, fs.BLUE_T, "1", "Pulled in", "the meaning of a list activates\na word that was never shown"),
-         (fs.VIOLET, fs.VIOLET_T, "2", "Said aloud", "the error is spoken; the brain state\njust before it already looks different"),
-         (fs.ORANGE, fs.ORANGE_T, "3", "Written in", "minutes later, the spoken error\nfeels like a studied word")]
+         (fs.VIOLET, fs.VIOLET_T, "2", "Said aloud", "before the error is spoken,\nthe brain already differs"),
+         (fs.ORANGE, fs.ORANGE_T, "3", "Written in", "minutes later, the spoken error\nis taken for a studied word")]
 for x, (col, tint, n, t, sub) in zip(PX, THEME):
     C.box(x, PY, PW, PH, fc=fs.PANEL, r=9, z=0)
     C.ax.add_patch(plt.Circle((x + 17, H - 22), 8.5, fc=col, ec="none", zorder=3))
     C.text(x + 17, H - 22.3, n, size=7.6, color="white", ha="center", weight="medium")
     C.text(x + 31, H - 22, t, size=10.5, color=DARK[col], weight="medium")
-    C.text(x + 10, H - 44, sub, size=5.9, color=fs.TEXT2, va="center", linespacing=1.2)
+    C.text(x + 10, H - 45, sub, size=6.0, color=fs.TEXT2, va="center", linespacing=1.2)
+    C.box(x + 8, PY + 8, PW - 16, 62, fc="white", ec=tint, r=7, lw=1.0, z=2)
 for x in (PX[1] - 6, PX[2] - 6):
-    C.text(x + 0.5, PY + PH / 2, "›", size=20, color=fs.ARROW, ha="center", va="center")
+    C.text(x + 0.5, PY + 150, "›", size=20, color=fs.ARROW, ha="center", va="center")
 
 # panel 1: the pull of a list
-cx, cy = PX[0] + PW / 2, 142
+cx, cy = PX[0] + PW / 2, 172
 words = ["bed", "rest", "awake", "tired", "dream", "snooze", "blanket", "doze", "slumber", "yawn"]
 for i, wd in enumerate(words):
     a = np.pi / 2 + 2 * np.pi * i / len(words)
-    x, y = cx + 64 * np.cos(a), cy + 43 * np.sin(a)
+    x, y = cx + 64 * np.cos(a), cy + 45 * np.sin(a)
     C.chip(x, y, wd, fc="white", tc=fs.TEXT, size=6.0, pad=0.28, ec="#e1ddd4")
     dx, dy = cx - x, cy - y
     d = np.hypot(dx, dy)
     C.arrow(x + dx / d * 15, y + dy / d * 9, cx - dx / d * 21, cy - dy / d * 11, color=fs.BLUE_L, lw=0.7, ms=4.5)
 C.box(cx - 19, cy - 9, 38, 18, fc=fs.PINK_T, ec=fs.PINK, r=5, lw=0.9, ls=(0, (2.2, 1.4)), z=6)
 C.text(cx, cy + 0.5, "sleep", size=7.6, color="#a93c64", ha="center", weight="medium", z=7)
-C.lm(PX[0] + 22, 62, 22)
-C.text(PX[0] + 38, 67.5, "a language model reads the list:", size=5.6, color=fs.TEXT2)
-C.rich(PX[0] + 38, 55, [("how strongly does it ", None), ("predict “sleep”", {"hl": fs.BLUE_T})], size=5.9)
-C.chip(PX[0] + PW / 2, 42, "Study 1 · 7 language models · 55 classic lists", fc=fs.BLUE_T, tc=DARK[fs.BLUE],
-       size=5.5, pad=0.32)
+C.lm(PX[0] + 30, PY + 39, 30)
+C.text(PX[0] + 54, PY + 54, "9 of 9", size=11, color=DARK[fs.BLUE], weight="medium")
+C.text(PX[0] + 54, PY + 29, "language models track\nwhich lists fool people", size=5.9, va="center", linespacing=1.2)
 
 # panel 2: the moment of speaking
 x0 = PX[1]
-C.person(x0 + 24, 176, 30, fc=fs.VIOLET, bg=fs.VIOLET_T)
-C.bubble(x0 + 46, 164, 120, 26, fc="white", ec="#d6d2c9", tail=(x0 + 40, 172, "left"), r=6)
-C.rich(x0 + 54, 173.5, [("“… dream, bed, ", None), ("sleep", {"hl": fs.PINK_T, "color": "#a93c64",
-                                                                 "weight": "medium"}), (" …”", None)], size=6.6)
-C.head(x0 + 30, 113, 20, dots=fs.VIOLET_L, hl=(0, 2, 3, 5, 8, 11))
-tx, ty, tw = x0 + 60, 114, 108
-C.box(tx + tw * 0.56, ty - 22, tw * 0.3, 44, fc=fs.VIOLET_T, r=3, z=2)
-for k, (off, sd) in enumerate([(12, 3), (0, 5), (-12, 7)]):
+C.person(x0 + 26, 221, 30, fc=fs.VIOLET, bg=fs.VIOLET_T)
+C.bubble(x0 + 48, 208, 118, 26, fc="white", ec="#d6d2c9", tail=(x0 + 42, 217, "left"), r=6)
+C.rich(x0 + 56, 217.5, [("“… dream, bed, ", None), ("sleep", {"hl": fs.PINK_T, "color": "#a93c64", "weight": "medium"}), (" …”", None)], size=6.5)
+C.head(x0 + 30, 152, 21, dots=fs.VIOLET_L, hl=(0, 2, 3, 5, 8, 11))
+tx, ty, tw = x0 + 57, 154, 104
+C.box(tx + tw * 0.56, ty - 24, tw * 0.3, 48, fc=fs.VIOLET_T, r=3, z=2)
+for k, (off, sd) in enumerate([(13, 3), (0, 5), (-13, 7)]):
     C.wave(tx, ty + off, tw * 0.86, 9, seed=sd, color=fs.VIOLET if k == 1 else fs.VIOLET_L, lw=0.6, z=4)
-C.ax.plot([tx + tw * 0.86] * 2, [ty - 24, ty + 24], color=fs.TEXT, lw=0.8, zorder=5)
-C.text(tx + tw * 0.86 + 3, ty + 20, "speech\nonset", size=5.0, color=fs.TEXT2, va="top", linespacing=1.05)
-C.text(tx + tw * 0.71, ty - 29, "0.5 s", size=5.4, color=DARK[fs.VIOLET], ha="center")
-C.rich(x0 + 12, 72, [("weaker ", None), ("brain rhythms", {"hl": fs.VIOLET_T, "color": DARK[fs.VIOLET]}),
-                     (" before an error", None)], size=5.9)
-C.text(x0 + 12, 61, "than before a correct recall", size=5.9)
-C.chip(x0 + PW / 2, 42, "Study 3 · scalp EEG · 219 people", fc=fs.VIOLET_T, tc=DARK[fs.VIOLET], size=5.5, pad=0.32)
+C.ax.plot([tx + tw * 0.86] * 2, [ty - 26, ty + 26], color=fs.TEXT, lw=0.8, zorder=5)
+C.text(tx + tw * 0.86 + 3, ty + 22, "speech\nonset", size=4.8, color=fs.TEXT2, va="top", linespacing=1.05)
+C.text(tx + tw * 0.71, ty - 31, "0.5 s", size=5.4, color=DARK[fs.VIOLET], ha="center")
+C.text(x0 + 18, PY + 54, f"{100 * E2['separating_errors_from_correct']['eeg']['share_above_half']:.0f}% of people", size=11, color=DARK[fs.VIOLET], weight="medium")
+C.text(x0 + 18, PY + 29, "scalp EEG tells a coming error from a\ncorrect recall better than chance", size=5.9, va="center", linespacing=1.2)
 
 # panel 3: the recognition test
 x0 = PX[2]
-C.box(x0 + 12, 138, PW - 24, 52, fc="white", ec=fs.PANEL_EDGE, r=6, z=2)
-C.text(x0 + 20, 180, "recognition test", size=5.6, color=fs.TEXT2)
-C.text(x0 + 20, 160, "sleep", size=10, weight="medium")
+C.box(x0 + 12, 176, PW - 24, 60, fc="white", ec=fs.PANEL_EDGE, r=6, z=2)
+C.text(x0 + 20, 225, "recognition test: was it on a list?", size=5.7, color=fs.TEXT2)
+C.text(x0 + 20, 198, "sleep", size=12, weight="medium")
 for j, (lab, on) in enumerate([("new", False), ("old", True)]):
-    bx = x0 + 92 + j * 36
-    C.box(bx, 150, 30, 18, fc=fs.ORANGE if on else "white", ec=fs.ORANGE if on else fs.PANEL_EDGE, r=5, z=3)
-    C.text(bx + 15, 159, lab, size=6.4, color="white" if on else fs.TEXT2, ha="center", z=4,
-           weight="medium" if on else "normal")
+    bx = x0 + 86 + j * 38
+    C.box(bx, 187, 33, 21, fc=fs.ORANGE if on else "white", ec=fs.ORANGE if on else fs.PANEL_EDGE, r=5, z=3)
+    C.text(bx + 16.5, 197.5, lab, size=7.0, color="white" if on else fs.TEXT2, ha="center", z=4, weight="medium" if on else "normal")
 fa_s, fa_n = E1["fa_spoken"], E1["fa_not_spoken"]
 numbers["teaser_called_old"] = {"spoken": fa_s, "not_spoken": fa_n}
-bx0, bw = x0 + 98, 66
-for j, (lab, v, col) in enumerate([("said aloud\nearlier as an error", fa_s, fs.ORANGE),
-                                   ("other new words", fa_n, fs.GREY)]):
-    y = 112 - j * 26
-    C.text(x0 + 12, y, lab, size=5.9, va="center", linespacing=1.1)
+C.text(x0 + 12, 161, "new words called “old”", size=5.9, color=fs.TEXT2)
+bx0, bw = x0 + 80, 84
+for j, (lab, v, col) in enumerate([("said aloud\nas an error", fa_s, fs.ORANGE), ("other new\nwords", fa_n, fs.GREY)]):
+    y = 143 - j * 21
+    C.text(x0 + 12, y, lab, size=5.8, va="center", linespacing=1.05)
     C.box(bx0, y - 7, bw, 14, fc="white", ec="none", r=3, z=2)
     C.box(bx0, y - 7, bw * v, 14, fc=col, r=3, z=3)
-    C.text(bx0 + bw * v + 3 if v < 0.5 else bx0 + bw * v - 3, y, f"{v * 100:.0f}%", size=6.4,
-           color=fs.TEXT if v < 0.5 else "white", ha="left" if v < 0.5 else "right", weight="medium", z=4)
-C.text(bx0 + bw / 2, 128, "called “old”", size=5.6, color=fs.TEXT2, ha="center")
-C.chip(x0 + PW / 2, 42, "Study 2 · 236 people · 3,632 sessions", fc=fs.ORANGE_T, tc=DARK[fs.ORANGE], size=5.5,
-       pad=0.32)
+    C.text(bx0 + bw * v + 3 if v < 0.5 else bx0 + bw * v - 3, y, f"{v * 100:.0f}%", size=6.6, color=fs.TEXT if v < 0.5 else "white", ha="left" if v < 0.5 else "right", weight="medium", z=4)
+C.text(x0 + 18, PY + 54, f"{fa_s / fa_n:.1f} times", size=11, color=DARK[fs.ORANGE], weight="medium")
+C.text(x0 + 18, PY + 29, "as often called “old” as other new\nwords, across 3,632 sessions", size=5.9, va="center", linespacing=1.2)
 
 # timeline
-C.ax.plot([14, W * 100 - 14], [17, 17], color=fs.ARROW, lw=0.9, zorder=1)
-C.arrow(W * 100 - 24, 17, W * 100 - 10, 17, color=fs.ARROW, lw=0.9, ms=6)
+C.ax.plot([14, W * 100 - 14], [15, 15], color=fs.ARROW, lw=0.9, zorder=1)
+C.arrow(W * 100 - 24, 15, W * 100 - 10, 15, color=fs.ARROW, lw=0.9, ms=6)
 for x, lab in zip(PX, ["study a list", "recall it aloud", "test, minutes later"]):
-    C.ax.add_patch(plt.Circle((x + PW / 2, 17), 3.2, fc="white", ec=fs.GREY, lw=0.9, zorder=3))
-    C.text(x + PW / 2 + 7, 17, lab, size=5.8, color=fs.TEXT2, va="center", z=4,
-           bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+    C.ax.add_patch(plt.Circle((x + PW / 2 - 24, 15), 3.2, fc="white", ec=fs.GREY, lw=0.9, zorder=3))
+    C.text(x + PW / 2 - 17, 15, lab, size=5.9, color=fs.TEXT2, va="center", z=4, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
 save(fig, "fig_teaser")
 
 # =====================================================================================================================
@@ -168,7 +160,7 @@ C.wrap(22, y0 + 39, [("bed, rest, awake, tired, dream, wake, snooze, blanket, do
 C.arrow(146, y0 + 32, 166, y0 + 32, lw=1.0)
 C.box(170, y0 + 8, 54, 50, fc="white", ec=fs.PANEL_EDGE, r=7, z=2)
 C.lm(197, y0 + 39, 24)
-C.text(197, y0 + 16, "7 open LMs", size=5.6, ha="center")
+C.text(197, y0 + 16, "9 open LMs", size=5.6, ha="center")
 C.arrow(228, y0 + 32, 246, y0 + 32, lw=1.0)
 # next-word bars over the 55 lures (illustration)
 lures = ["sleep", "chair", "doctor", "music", "smoke"]
@@ -195,9 +187,9 @@ BH = H - TOP - 12
 PXS = [(4, 176), (186, 190), (382, 164)]
 for x, w in PXS:
     C.box(x, BY - 4, w, BH, fc=fs.PANEL, r=9, z=0)
-C.title(14, BY + BH - 22, "b", "Seven models agree")
+C.title(14, BY + BH - 22, "b", "Nine models agree")
 C.title(196, BY + BH - 22, "c", "Lure pull tracks false recall")
-C.title(392, BY + BH - 22, "d", "What it adds to the norms")
+C.title(392, BY + BH - 22, "d", "Beyond the norms")
 rr = {"recall": [m(k)["P_false_recall"]["spearman"] for k, _ in MODELS],
       "recognition": [m(k)["S1_false_recognition"]["spearman"] for k, _ in MODELS]}
 mbas = m(MODELS[0][0])["ref_MBAS_false_recall"]["spearman"]
@@ -209,10 +201,10 @@ ra.set_theta_direction(-1)
 ra.set_ylim(0, 0.8)
 ra.set_yticks([0.2, 0.4, 0.6, 0.8])
 ra.set_yticklabels(["", ".4", "", ".8"], fontsize=4.8, color=fs.TEXT2)
-ra.set_rlabel_position(360 / 14)
+ra.set_rlabel_position(360 / len(MODELS) / 2)
 ra.set_xticks(ang)
 ra.set_xticklabels([n.replace(" ", "\n", 1) for _, n in MODELS], fontsize=5.2, linespacing=1.0)
-ra.tick_params(axis="x", pad=0)
+ra.tick_params(axis="x", pad=1.5)
 ra.grid(color=fs.GRID, lw=0.6)
 ra.spines["polar"].set_color(fs.PANEL_EDGE)
 ra.set_facecolor("white")
@@ -294,7 +286,7 @@ for i, (lab, col) in enumerate([("norms alone", fs.GREY_L), ("+ lure pull", fs.B
 save(fig, "fig_pull")
 
 # =====================================================================================================================
-# Figure 3: Study 2
+# Figure 4: Study 3
 L = pd.read_csv(EXP / "e1" / "e1_lures.csv.gz")
 L = L.dropna(subset=["old", "sim_max", "sim_top5", "log_rank"]).copy()
 assert len(L) == E1["n_lures"] and int(L.spoken.sum()) == E1["n_spoken_lures"]
@@ -311,7 +303,7 @@ for x, w in PXS:
     C.box(x, 4, w, H - 8, fc=fs.PANEL, r=9, z=0)
 C.title(14, H - 22, "a", "Spoken errors feel studied")
 C.title(252, H - 22, "b", "Halfway to studied")
-C.title(408, H - 22, "c", "Matched comparisons")
+C.title(408, H - 22, "c", "Four matched tests")
 # a: diverging confidence bars
 newc = ["#1d3f86", "#3a62b8", "#6f92d8", "#a9c0ee", "#d8e3f8"]
 oldc = ["#fbe6cc", "#f5c88f", "#e9a050", "#d07e1e", "#9a5810"]
@@ -390,7 +382,7 @@ ac.spines["left"].set_visible(False)
 save(fig, "fig_written")
 
 # =====================================================================================================================
-# Figure 4: Study 3
+# Figure 3: Study 2
 fig = plt.figure(figsize=(W, 2.75))
 C = fk.Canvas(fig)
 H = C.h
@@ -424,20 +416,73 @@ C.rich(364, y0 + 46, [("decoder:", {"weight": "medium"}), (" correct recall or "
                       ("error", {"hl": fs.PINK_T})], size=6.0)
 C.box(356, y0 - 2, 184, 26, fc="white", ec=fs.PANEL_EDGE, r=6, z=2)
 C.rich(364, y0 + 8, [("theta", {"hl": fs.VIOLET_T}), (" and ", None), ("high-frequency", {"hl": fs.BLUE_T}),
-                     (" power: will it return?", None)], size=6.0)
+                     (" power", None)], size=6.0)
 # lower panels
 BY, BH = 4, H - TOP - 10
-PXS = [(4, 188), (198, 172), (376, 170)]
+PXS = [(4, 270), (280, 266)]
 for x, w in PXS:
     C.box(x, BY, w, BH, fc=fs.PANEL, r=9, z=0)
-C.title(14, BY + BH - 20, "b", "Errors are decodable")
-C.title(208, BY + BH - 20, "c", "Quieter before an error")
-C.title(386, BY + BH - 20, "d", "Does it come back?")
+C.title(14, BY + BH - 20, "b", "Errors are decodable before they are spoken")
+C.title(290, BY + BH - 20, "c", "Lower power before an error")
 sep = E2["separating_errors_from_correct"]
+rows = [("all recalls", "eeg", fs.VIOLET), ("at equal\ntiming", "eeg_same_timing_only", fs.VIOLET)]
+ab = C.axes_at(50, BY + 33, 214, 93)
+jit = np.random.default_rng(2)
+for i, (lab, k, col) in enumerate(rows):
+    y_ = len(rows) - 1 - i
+    v = np.array(sep[k]["by_person"])
+    ab.scatter(v, y_ + jit.uniform(-0.3, 0.3, len(v)), s=4.0, color=fs.VIOLET_L, lw=0, alpha=0.8, zorder=2)
+    ab.plot(sep[k]["ci95"], [y_, y_], color=DARK[col], lw=2.6, solid_capstyle="round", zorder=4)
+    ab.plot(sep[k]["mean"], y_, "o", color=DARK[col], ms=5.4, mec="white", mew=0.7, zorder=5)
+    ab.text(0.985, y_ + 0.13, f"{sep[k]['mean']:.2f}".lstrip("0"), fontsize=8.5, ha="right", va="center", color=DARK[col], weight="medium", zorder=6)
+    ab.text(0.985, y_ - 0.17, f"above chance in\n{100 * sep[k]['share_above_half']:.0f}% of people", fontsize=5.0, linespacing=1.1, ha="right", va="center", color=fs.TEXT2, zorder=6)
+ab.axvline(0.5, color=fs.TEXT, lw=0.7, zorder=3)
+ab.set_yticks([1, 0])
+ab.set_yticklabels([r_[0] for r_ in rows], fontsize=5.7, linespacing=1.05)
+ab.tick_params(axis="y", length=0)
+ab.set_xlim(0.35, 0.99)
+ab.set_ylim(-0.5, 1.5)
+ab.set_xticks([0.4, 0.5, 0.6, 0.7, 0.8])
+ab.set_xticklabels([".4", ".5", ".6", ".7", ".8"])
+ab.set_xlabel("error or correct recall? (AUC per person; line: chance)", labelpad=1.5)
+fs.clean(ab, grid="x")
+ab.spines["left"].set_visible(False)
+# c: mean power by outcome
+pw = {"theta": E2["mean_power"]["theta"], "high-frequency": E2["mean_power"]["high"]}
+numbers["study3_power"] = pw
+ac = C.axes_at(324, BY + 33, 212, 93)
+groups = [("correct", "correct\nrecall", fs.TEAL), ("pli", "earlier-list\nerror", fs.BLUE),
+          ("eli", "new-word\nerror", fs.ORANGE)]
+for gi, (feat, vals) in enumerate(pw.items()):
+    for j, (k, lab, col) in enumerate(groups):
+        xv = gi * 3.6 + j
+        ac.bar(xv, vals[k], width=0.78, color=col, zorder=3)
+    ac.text(gi * 3.6 + 1, 0.022, feat, ha="center", fontsize=5.8, color=fs.TEXT)
+ac.axhline(0, color=fs.TEXT, lw=0.7, zorder=4)
+ac.set_xticks([])
+ac.set_ylim(-0.1, 0.035)
+ac.set_ylabel("pre-speech power (z)", labelpad=0.5)
+fs.clean(ac, grid="y")
+for j, (k, lab, col) in enumerate(groups):
+    lx_ = [322, 386, 466][j]
+    C.ax.add_patch(plt.Rectangle((lx_, BY + 9), 6, 6, fc=col, ec="none", zorder=6))
+    C.text(lx_ + 8, BY + 12, ["correct recall", "earlier-list error", "new-word error"][j], size=5.4)
+save(fig, "fig_brain")
+
+# =====================================================================================================================
+# Figure 5 (appendix): timing as a cue, and errors that are said again
+fig = plt.figure(figsize=(W, 1.95))
+C = fk.Canvas(fig)
+H = C.h
+BY, BH = 4, H - 8
+for x, w in [(4, 270), (280, 266)]:
+    C.box(x, BY, w, BH, fc=fs.PANEL, r=9, z=0)
+C.title(14, BY + BH - 20, "a", "EEG and timing as cues")
+C.title(290, BY + BH - 20, "b", "Errors that are said again")
 rows = [("pause before\nthe word", "gap_since_previous_word_alone", fs.GREY), ("position in\nthe recall", "output_position_alone", fs.GREY),
         ("EEG", "eeg", fs.VIOLET), ("EEG, at\nequal timing", "eeg_same_timing_only", fs.VIOLET)]
 numbers["study3_auc"] = {k: {q: sep[k][q] for q in ("n_people", "mean", "ci95", "share_above_half")} for _, k, _ in rows}
-ab = C.axes_at(60, BY + 33, 124, 93)
+ab = C.axes_at(66, BY + 33, 198, 122)
 jit = np.random.default_rng(2)
 for i, (lab, k, col) in enumerate(rows):
     y_ = len(rows) - 1 - i
@@ -459,31 +504,11 @@ ab.set_xticklabels([".4", ".5", ".6", ".7", ".8"])
 ab.set_xlabel("error or correct recall? (AUC)", labelpad=1.5)
 fs.clean(ab, grid="x")
 ab.spines["left"].set_visible(False)
-# c: mean power by outcome
-pw = {"theta": E2["mean_power"]["theta"], "high-frequency": E2["mean_power"]["high"]}
-numbers["study3_power"] = pw
-ac = C.axes_at(245, BY + 33, 117, 93)
-groups = [("correct", "correct\nrecall", fs.TEAL), ("pli", "earlier-list\nerror", fs.BLUE),
-          ("eli", "new-word\nerror", fs.ORANGE)]
-for gi, (feat, vals) in enumerate(pw.items()):
-    for j, (k, lab, col) in enumerate(groups):
-        xv = gi * 3.6 + j
-        ac.bar(xv, vals[k], width=0.78, color=col, zorder=3)
-    ac.text(gi * 3.6 + 1, 0.022, feat, ha="center", fontsize=5.8, color=fs.TEXT)
-ac.axhline(0, color=fs.TEXT, lw=0.7, zorder=4)
-ac.set_xticks([])
-ac.set_ylim(-0.1, 0.035)
-ac.set_ylabel("pre-speech power (z)", labelpad=0.5)
-fs.clean(ac, grid="y")
-for j, (k, lab, col) in enumerate(groups):
-    lx_ = [208, 248, 306][j]
-    C.ax.add_patch(plt.Rectangle((lx_, BY + 9), 6, 6, fc=col, ec="none", zorder=6))
-    C.text(lx_ + 8, BY + 12, ["correct", "earlier-list error", "new-word error"][j], size=4.9)
 # d: effect of each frequency on whether a first-time error is said again
 bd = E2["bands"]
 numbers["study3_bands"] = {k: [v["coef"], *v["ci95"], v["p"], v["p_holm"]] for k, v in bd.items()}
 numbers["study3_main"] = {k: [E2["main"][k]["coef"], *E2["main"][k]["ci95"], E2["main"][k]["p"]] for k in ("theta_", "high_")}
-ad = C.axes_at(408, BY + 33, 132, 93)
+ad = C.axes_at(320, BY + 33, 218, 122)
 xx = np.arange(len(bd))
 ad.axvspan(-0.45, 2.45, color=fs.VIOLET_T, zorder=1, lw=0)
 for x_, (k, v) in zip(xx, bd.items()):
@@ -503,7 +528,7 @@ ad.set_yticklabels(["−.2", "−.1", "0", ".1", ".2"])
 ad.set_xlabel("frequency (Hz)", labelpad=1.5)
 ad.set_ylabel("log-odds per SD", labelpad=1)
 fs.clean(ad, grid="y")
-save(fig, "fig_brain")
+save(fig, "fig_appendix_eeg")
 
 (OUT / "numbers.json").write_text(json.dumps(numbers, indent=1))
 print("ok")

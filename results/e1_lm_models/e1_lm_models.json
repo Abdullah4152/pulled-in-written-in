@@ -1,0 +1,71 @@
+{
+ "qwen3-4b-base": {
+  "words": 353258,
+  "spoken": 902,
+  "pmi_spoken": -0.158,
+  "pmi_not_spoken": -0.138,
+  "pmi_gap_within_person": {
+   "gap": -0.0157,
+   "ci95_people": [
+    -0.0618,
+    0.032
+   ]
+  },
+  "pmi_sd": 0.759,
+  "matched_predictable": {
+   "n": 902,
+   "people": 189,
+   "diff": 0.3485,
+   "ci95_people": [
+    0.2991,
+    0.403
+   ]
+  }
+ },
+ "qwen3-8b-base": {
+  "words": 353258,
+  "spoken": 902,
+  "pmi_spoken": 1.072,
+  "pmi_not_spoken": 1.218,
+  "pmi_gap_within_person": {
+   "gap": -0.1472,
+   "ci95_people": [
+    -0.215,
+    -0.0761
+   ]
+  },
+  "pmi_sd": 0.968,
+  "matched_predictable": {
+   "n": 902,
+   "people": 189,
+   "diff": 0.3603,
+   "ci95_people": [
+    0.308,
+    0.418
+   ]
+  }
+ },
+ "gemma-3-12b-pt": {
+  "words": 353258,
+  "spoken": 902,
+  "pmi_spoken": 1.43,
+  "pmi_not_spoken": 1.497,
+  "pmi_gap_within_person": {
+   "gap": -0.0692,
+   "ci95_people": [
+    -0.1427,
+    0.0127
+   ]
+  },
+  "pmi_sd": 1.076,
+  "matched_predictable": {
+   "n": 902,
+   "people": 189,
+   "diff": 0.3633,
+   "ci95_people": [
+    0.3125,
+    0.4169
+   ]
+  }
+ }
+}

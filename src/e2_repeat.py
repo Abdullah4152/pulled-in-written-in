@@ -1,9 +1,9 @@
-"""Study 3, corrected: which first-time recall errors are said again later in the session?
+"""Study 2: which first-time recall errors are said again later in the session?
 
 The first version of this analysis (e2_analysis.py) counted any later utterance of the word as a repeat. Some of
 those words were studied in a LATER list of the same session and then correctly recalled, so they are not repeated
 errors. Here an error counts only if its word is not studied anywhere in the session (the definition of an extra-list
-intrusion that Study 2 uses), and list number is held fixed, because errors in early lists have more chances to return.
+intrusion that Study 3 uses), and list number is held fixed, because errors in early lists have more chances to return.
 
 Also reported: every one of the ten frequency bands with a correction for testing ten; robustness checks; how well
 simple timing separates errors from correct recalls; and the EEG decoder scored only against correct recalls with the

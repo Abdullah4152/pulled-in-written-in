@@ -1,0 +1,36 @@
+\begin{table}[h]
+\centering
+\caption{Study~1 with the lists as plain text. Columns as in Table~\ref{tab:study1}; $p$: permutation test of lure pull
+with backward association held fixed (20,000 permutations), before and after Holm correction over the 18 models.}
+\label{tab:plain}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{$\rho$ with people} & \multicolumn{3}{c}{beyond backward association} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+model & false recall & false recog. & points per SD & $p$ & corrected $p$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Base models}} \\
+Gemma~3 1B & .59 [.37, .74] & .61 & 5.5 [2.1, 9.2] & .004 & .08 \\
+Qwen3 1.7B & .58 [.35, .74] & .62 & 5.2 [1.6, 9.0] & .006 & .09 \\
+Gemma~3 4B & .46 [.24, .64] & .54 & 3.6 [0.3, 6.7] & .051 & .56 \\
+OLMo~3 7B & .41 [.15, .62] & .53 & 2.5 [$-$0.7, 5.9] & .173 & 1 \\
+Qwen3 8B & .56 [.36, .71] & .57 & 4.2 [0.4, 7.7] & .031 & .43 \\
+Llama~3.1 8B & .42 [.17, .62] & .52 & 2.2 [$-$1.2, 5.6] & .244 & 1 \\
+Gemma~3 12B & .32 [.06, .54] & .49 & 2.3 [$-$1.2, 5.4] & .205 & 1 \\
+Qwen3 14B & .39 [.12, .61] & .51 & 1.7 [$-$1.9, 5.6] & .361 & 1 \\
+Gemma~3 27B & .34 [.09, .55] & .46 & 2.7 [$-$0.7, 5.8] & .134 & 1 \\
+\midrule
+\multicolumn{6}{l}{\emph{Instruction-tuned models}} \\
+Gemma~3 1B & .55 [.32, .72] & .59 & 4.6 [1.4, 8.1] & .013 & .19 \\
+Qwen3 1.7B & .58 [.36, .72] & .69 & 5.8 [2.7, 9.1] & .002 & .03 \\
+Gemma~3 4B & .50 [.28, .66] & .59 & 3.9 [0.7, 7.1] & .035 & .45 \\
+OLMo~3 7B & .40 [.13, .60] & .45 & 3.2 [0.1, 6.6] & .068 & .68 \\
+Qwen3 8B & .53 [.30, .70] & .56 & 4.1 [0.7, 7.8] & .035 & .45 \\
+Llama~3.1 8B & .50 [.27, .67] & .56 & 2.8 [$-$0.8, 6.6] & .152 & 1 \\
+Gemma~3 12B & .30 [.05, .52] & .51 & 2.6 [$-$0.6, 5.5] & .142 & 1 \\
+Qwen3 14B & .35 [.08, .58] & .49 & 1.9 [$-$1.4, 5.6] & .299 & 1 \\
+Gemma~3 27B & .27 [.02, .49] & .53 & 2.1 [$-$1.1, 5.2] & .228 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

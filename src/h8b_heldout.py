@@ -1,4 +1,4 @@
-"""Study 1, extra checks from the saved scores: (a) Holm correction over the seven models for the gain beyond backward
+"""Study 1, extra checks from the saved scores: (a) Holm correction over the models for the gain beyond backward
 association; (b) prediction of lists that were left out of the fit (leave one list out): how much does lure pull reduce
 the error of backward association alone, and of all five human and vector predictors?
 

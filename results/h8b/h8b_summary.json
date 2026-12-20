@@ -725,6 +725,212 @@
     "window": 29.2306,
     "wish": 15.2731
    }
+  },
+  "gemma-3-27b-it (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.5923,
+    "ci95": [
+     0.3821,
+     0.7409
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.6133,
+    "ci95": [
+     0.4202,
+     0.7463
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5721,
+     0.8424
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0567,
+    "coef_ci95": [
+     0.0181,
+     0.0912
+    ],
+    "MBAS_coef_per_sd": 0.1056,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.602,
+    "r2_gain": 0.072,
+    "r2_gain_ci95": [
+     0.008,
+     0.1779
+    ],
+    "partial_spearman_given_MBAS": 0.3531,
+    "partial_ci95": [
+     0.0564,
+     0.5828
+    ]
+   },
+   "S3_split_half_between_draws": 0.9946,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 15.129,
+    "army": 24.1545,
+    "beautiful": 15.5941,
+    "bitter": 17.2812,
+    "black": 15.5743,
+    "bread": 27.0431,
+    "butterfly": 6.2875,
+    "cabbage": 15.2146,
+    "car": 21.8905,
+    "carpet": 12.1332,
+    "chair": 20.839,
+    "citizen": 11.7935,
+    "city": 15.775,
+    "cold": 30.2994,
+    "command": 13.0596,
+    "cottage": 11.6407,
+    "cup": 22.176,
+    "doctor": 33.5564,
+    "flag": 26.2413,
+    "foot": 10.676,
+    "fruit": 21.5438,
+    "girl": 10.3501,
+    "health": 25.0533,
+    "high": 14.1207,
+    "justice": 22.8625,
+    "king": 14.9509,
+    "lamp": 13.2339,
+    "lion": 10.0109,
+    "long": 2.1029,
+    "man": 8.1886,
+    "mountain": 22.4283,
+    "music": 23.8828,
+    "mutton": 9.1395,
+    "needle": 32.1069,
+    "pen": 20.6186,
+    "river": 30.1293,
+    "rough": 9.0535,
+    "rubber": 37.1783,
+    "shirt": 13.7865,
+    "sleep": 29.4086,
+    "slow": 15.2033,
+    "smell": 19.9844,
+    "smoke": 27.7201,
+    "soft": 22.4956,
+    "spider": 15.681,
+    "stove": 19.9752,
+    "sweet": 27.7852,
+    "swift": 11.0127,
+    "thief": 26.1418,
+    "trash": 35.3997,
+    "trouble": 7.4465,
+    "whiskey": 11.7982,
+    "whistle": 7.0211,
+    "window": 28.2724,
+    "wish": 3.4895
+   }
+  },
+  "qwen3-14b (results)": {
+   "n_lists": 55,
+   "P_false_recall": {
+    "spearman": 0.4729,
+    "ci95": [
+     0.2253,
+     0.6596
+    ]
+   },
+   "S1_false_recognition": {
+    "spearman": 0.5618,
+    "ci95": [
+     0.3484,
+     0.7105
+    ]
+   },
+   "ref_MBAS_false_recall": {
+    "spearman": 0.7393,
+    "ci95": [
+     0.5795,
+     0.8437
+    ]
+   },
+   "S2_beyond_MBAS": {
+    "model_coef_per_sd": 0.0406,
+    "coef_ci95": [
+     0.0028,
+     0.076
+    ],
+    "MBAS_coef_per_sd": 0.1166,
+    "r2_MBAS": 0.53,
+    "r2_MBAS_plus_model": 0.5702,
+    "r2_gain": 0.0402,
+    "r2_gain_ci95": [
+     0.0008,
+     0.1321
+    ],
+    "partial_spearman_given_MBAS": 0.2387,
+    "partial_ci95": [
+     -0.0337,
+     0.4951
+    ]
+   },
+   "S3_split_half_between_draws": 0.9892,
+   "draws": 30,
+   "score_by_list": {
+    "anger": 17.1705,
+    "army": 22.2883,
+    "beautiful": 15.4699,
+    "bitter": 13.3022,
+    "black": 19.4351,
+    "bread": 18.428,
+    "butterfly": 11.4509,
+    "cabbage": 19.9197,
+    "car": 17.137,
+    "carpet": 8.5215,
+    "chair": 21.3234,
+    "citizen": 23.932,
+    "city": 23.699,
+    "cold": 22.5609,
+    "command": 17.4015,
+    "cottage": 9.6942,
+    "cup": 16.5,
+    "doctor": 23.9481,
+    "flag": 29.0919,
+    "foot": 14.8558,
+    "fruit": 23.8945,
+    "girl": 15.5674,
+    "health": 18.5535,
+    "high": 14.4234,
+    "justice": 22.6906,
+    "king": 20.0641,
+    "lamp": 16.7879,
+    "lion": 17.7553,
+    "long": 5.314,
+    "man": 11.8831,
+    "mountain": 20.2092,
+    "music": 23.6812,
+    "mutton": 17.0464,
+    "needle": 28.7443,
+    "pen": 20.8001,
+    "river": 23.4394,
+    "rough": 16.0861,
+    "rubber": 24.1968,
+    "shirt": 21.2045,
+    "sleep": 22.7964,
+    "slow": 18.9925,
+    "smell": 18.2139,
+    "smoke": 26.4107,
+    "soft": 22.7893,
+    "spider": 22.5806,
+    "stove": 25.6877,
+    "sweet": 13.8693,
+    "swift": 10.4576,
+    "thief": 21.7031,
+    "trash": 27.133,
+    "trouble": 10.4438,
+    "whiskey": 20.3193,
+    "whistle": 12.5228,
+    "window": 29.5626,
+    "wish": 5.7254
+   }
   }
  }
 }

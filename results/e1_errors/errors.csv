@@ -1,0 +1,10 @@
+model,score,errors,people,said_word_ranked_higher,low,high
+gemma-3-12b-pt,pull,16947,235,0.6652,0.6433,0.6879
+gemma-3-12b-pt,lp_list,16947,235,0.6835,0.6733,0.6941
+gemma-3-12b-pt,lp_none,16947,235,0.5543,0.5436,0.5645
+qwen3-4b-base,pull,16947,235,0.6801,0.6566,0.7048
+qwen3-4b-base,lp_list,16947,235,0.6945,0.6830,0.7068
+qwen3-4b-base,lp_none,16947,235,0.5547,0.5428,0.5655
+qwen3-8b-base,pull,16947,235,0.6557,0.6365,0.6779
+qwen3-8b-base,lp_list,16947,235,0.6909,0.6798,0.7036
+qwen3-8b-base,lp_none,16947,235,0.5521,0.5420,0.5617
