@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figstyle as fs  # noqa: E402
 import figkit as fk  # noqa: E402
+import p1style  # noqa: E402  (only for finish(), the last pass shared with paper 1's figures)
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
@@ -56,6 +57,7 @@ def sem(key):
 
 
 def save(fig, name):
+    p1style.finish(fig)                                          # black text, a simple black outline on every component
     fig.savefig(OUT / f"{name}.pdf")
     fig.savefig(OUT / f"{name}.png", dpi=240)
     plt.close(fig)

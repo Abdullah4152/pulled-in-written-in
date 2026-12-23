@@ -104,6 +104,7 @@ Each script explains its inputs and outputs at the top.
 
 ## Changes
 
+- **23 December 2026.** Figures in a new style (black text, thin outlines); the numbers are unchanged.
 - **21 December 2026.** Two more models in the chat format (nine in all), 18 base and tuned models with the lists as plain
   text, three base models on the words people really said, new figures. The studies are now numbered in the order of the
   story: Study 2 is the EEG before speech, Study 3 the recognition test (earlier the other way round).
